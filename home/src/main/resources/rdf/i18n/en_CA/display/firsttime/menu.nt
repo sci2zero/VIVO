@@ -14,3 +14,11 @@
 <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#EventsMenuItem> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#linkText> "Events"@en-CA .
 <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#PeopleMenuItem> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#linkText> "People"@en-CA .
 <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#CapabilityMap> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#title> "Capability Map"@en-CA .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#ProjectsMenuItem> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#linkText> "Projects"@en-CA .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#Projects> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#title> "Projects"@en-CA .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#FundingCallsMenuItem> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#linkText> "Funding Calls"@en-CA .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#FundingCalls> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#title> "Funding Calls"@en-CA .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#ResearchOutputsMenuItem> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#linkText> "Research Outputs"@en-CA .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#ResearchOutputs> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#title> "Research Outputs"@en-CA .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#ActivitiesMenuItem> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#linkText> "Activities"@en-CA .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#Activities> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#title> "Activities"@en-CA .

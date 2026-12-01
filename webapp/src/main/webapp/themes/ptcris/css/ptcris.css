@@ -1,0 +1,1008 @@
+/* $This file is distributed under the terms of the license in LICENSE$ */
+
+/* Fonts used by the PT Repository look (falls back to system fonts if offline) */
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Libre+Baskerville:wght@700&display=swap");
+
+
+/* PTCRIS theme: overrides on top of wilma.css (imported last from screen.css).
+   Header = row 1: logo + title (left) and user links (right)
+            row 2: [search type] [input] [Search]  (always visible)            */
+
+body {
+    background: #f3f3f0;
+}
+
+/* full-width dark band, content kept to the 970px column */
+header#branding {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    box-sizing: border-box;
+    padding: 14px max(15px, calc((100% - 970px) / 2)) 18px;
+    background: #12395a;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* row 1 left: logo + title */
+.ptcris-brand a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+}
+.ptcris-logo {
+    height: 44px;
+    width: auto;
+}
+.ptcris-title {
+    color: #fff;
+    font-size: 26px;
+    font-weight: bold;
+    line-height: 1.1;
+}
+
+/* row 1 right: user links */
+header#branding > nav {
+    margin-left: auto;
+}
+ul#header-nav {
+    float: none;
+    height: auto;
+    padding-top: 0;
+    margin: 0;
+}
+
+/* row 2: search bar */
+header#branding #search {
+    position: static;
+    flex: 0 0 100%;
+    width: 100%;
+    height: auto;
+    margin-top: 14px;
+    padding: 0;
+}
+header#branding #search fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+}
+header#branding #search legend {
+    position: absolute;
+    left: -9999px;
+}
+header#branding #search-field {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    height: auto;
+    background: none;
+}
+header#branding #search-type,
+header#branding input.search-vivo,
+header#branding #search-field input.search {
+    height: 42px;
+    box-sizing: border-box;
+    border: 0;
+    border-radius: 4px;
+    font-size: 16px;
+}
+header#branding #search-type {
+    flex: 0 0 220px;
+    padding: 0 10px;
+    background: #fff;
+    color: #5e6363;
+    margin: 0;
+}
+header#branding input.search-vivo {
+    float: none;
+    flex: 1 1 auto;
+    width: auto;
+    margin: 0;
+    padding: 0 14px;
+    background: #fff;
+    color: #333;
+}
+header#branding #search-field input.search {
+    flex: 0 0 auto;
+    padding: 0 30px;
+    background: #2485AE;
+    color: #fff;
+    font-weight: bold;
+}
+header#branding #search-field input.search:hover {
+    background: #1b6a8c;
+}
+
+/* ------------------------------------------------------------------ */
+/* SEARCH RESULTS PAGE: filters in a vertical column on the left      */
+/*                                                                    */
+/* The search template prints these siblings inside #wrapper-content: */
+/*   #selected-filters, #filter-groups, .tabs.filter-area,            */
+/*   #search-form-footer, .contentsBrowseGroup (the results)          */
+/* A grid on #wrapper-content (only when #filter-groups exists, i.e.  */
+/* on the search page) places them in two columns.                    */
+/* ------------------------------------------------------------------ */
+
+#wrapper-content:has(> #filter-groups) {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 24px;
+    align-items: start;
+}
+
+/* full-width rows on top: chosen filters, result count / paging / sorting */
+#wrapper-content:has(> #filter-groups) > #selected-filters {
+    grid-column: 1 / -1;
+    grid-row: 1;
+}
+#wrapper-content:has(> #filter-groups) > #search-form-footer {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-bottom: 14px;
+}
+
+/* left column: filter groups, then the filters themselves */
+#wrapper-content:has(> #filter-groups) > #filter-groups {
+    grid-column: 1;
+    grid-row: 3;
+}
+#wrapper-content:has(> #filter-groups) > .filter-area {
+    grid-column: 1;
+    grid-row: 4;
+    border: 1px solid #dce4e3;
+    border-radius: 4px;
+    background: #fff;
+    padding: 6px 10px 12px;
+}
+
+/* right column: the results */
+#wrapper-content:has(> #filter-groups) > .contentsBrowseGroup {
+    grid-column: 2;
+    grid-row: 3 / span 2;
+    min-width: 0;
+}
+
+/* everything inside the left column is stacked vertically */
+#filter-groups.tabs,
+.filter-area .tabs,
+.filter-area .search-filter-group-container .tabs {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+}
+#filter-groups.tabs {
+    border-bottom: 0;
+    margin-bottom: 8px;
+}
+/* a single group needs no tab header */
+#filter-groups > .tab:only-child {
+    display: none;
+}
+#filter-groups > .tab {
+    border: 1px solid #dce4e3;
+    border-radius: 4px;
+    margin-bottom: 4px;
+    background: #f7f9f9;
+}
+#filter-groups > .tab.active {
+    margin-bottom: 4px;
+    background: #fff;
+}
+
+/* filter names (Category, Year, ...) as a vertical list */
+.filter-area .tab > a:not(.more-facets-link):not(.less-facets-link) {
+    float: none;
+    display: block;
+    padding: 8px 4px;
+    font-weight: bold;
+    color: #12395a;
+}
+.filter-area .search-filter-group-container {
+    border-bottom: 1px solid #dce4e3;
+    margin-bottom: 8px;
+}
+.filter-tab.active > a {
+    background: none;
+    border-bottom: 0 !important;
+    color: #2485AE;
+}
+.filter-area .filter-area {
+    border: 0;
+    padding: 0;
+}
+
+/* filter values (facets) one per line */
+.filter-area .tab-content .tab > label {
+    display: block;
+    margin: 4px 0;
+    border-radius: 3px;
+    cursor: pointer;
+}
+.filter-area .user-filter-search-input {
+    display: block;
+}
+.filter-area .user-filter-search-input input[type=text] {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* narrow screens: back to a single column */
+@media (max-width: 800px) {
+    #wrapper-content:has(> #filter-groups) {
+        display: block;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Collapsible filter sections (see templates/search-lib.ftl)         */
+/*   Category                                                         */
+/*   [values...]  (max 10, then "more")                               */
+/*   Type                                                             */
+/*   [values...]                                                      */
+/* ------------------------------------------------------------------ */
+
+.ptcris-facet {
+    border-bottom: 1px solid #dce4e3;
+    padding: 4px 0 8px;
+}
+.ptcris-facet:last-child {
+    border-bottom: 0;
+}
+.ptcris-facet > summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    list-style: none;                 /* hide default marker */
+    padding: 8px 2px;
+    font-weight: bold;
+    color: #12395a;
+}
+.ptcris-facet > summary::-webkit-details-marker {
+    display: none;
+}
+.ptcris-facet > summary::after {
+    content: "\25BE";                 /* down arrow = collapsed, click to open */
+    color: #2485AE;
+}
+.ptcris-facet[open] > summary::after {
+    content: "\25B4";                 /* up arrow = open, click to collapse */
+}
+.ptcris-facet > summary:hover {
+    color: #2485AE;
+}
+
+/* values: always visible inside an open section, one per line */
+.ptcris-facet-values {
+    display: block;
+    padding: 2px 0 4px;
+}
+.ptcris-facet-values > label {
+    display: block;
+    margin: 3px 0;
+    border-radius: 3px;
+    cursor: pointer;
+}
+.ptcris-facet-values .more-facets-link,
+.ptcris-facet-values .less-facets-link {
+    display: inline-block;
+    padding: 4px 2px;
+    font-size: .9em;
+}
+
+/* "more"/"less" facet toggle: the display rules above override Vitro's
+   .hidden-search-option { display:none }, so extra values and the "less"
+   link stayed visible. Re-assert hiding with higher specificity. */
+.ptcris-facets .ptcris-facet-values .hidden-search-option {
+    display: none !important;
+}
+
+
+/* ================================================================== */
+/* PT REPOSITORY LOOK  - colours, inputs, buttons, cards, text styles  */
+/* Same layout as before; only the visual style is changed.            */
+/* ================================================================== */
+
+:root {
+    --pt-navy:        #111827;   /* dark side/header/footer background   */
+    --pt-navy-2:      #1a2238;   /* headings                             */
+    --pt-page:        #f1f4f9;   /* page background                      */
+    --pt-card:        #ffffff;
+    --pt-card-soft:   #f7f9fc;
+    --pt-border:      #e3e8f0;
+    --pt-text:        #1e2433;
+    --pt-muted:       #5f6b7c;
+    --pt-primary:     #2f5fcb;   /* buttons (blue)                       */
+    --pt-primary-dk:  #244aa3;
+    --pt-accent:      #4a22c9;   /* active items, links (indigo/purple)  */
+    --pt-accent-dk:   #2d1b9c;   /* big titles                           */
+    --pt-accent-soft: #ebe8fb;
+    --pt-green:       #2e9a6a;
+    --pt-shadow:      0 2px 12px rgba(17, 24, 39, .07);
+    --pt-radius:      12px;
+}
+
+/* ---- base text ---- */
+body {
+    background: var(--pt-page);
+    color: var(--pt-text);
+    font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+a { color: var(--pt-accent); }
+a:hover, h2 a:hover { color: var(--pt-accent-dk); }
+h2 a { color: var(--pt-accent); }
+h1, h2, h3, h4, h5 {
+    color: var(--pt-navy-2);
+    font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 700;
+}
+/* big home page title: serif, deep indigo (like the repository hero) */
+#intro h2 {
+    font-family: "Libre Baskerville", Georgia, "Times New Roman", serif;
+    color: var(--pt-accent-dk);
+}
+#intro p { color: var(--pt-muted); }
+
+/* ---- header / footer bands ---- */
+header#branding {
+    background: var(--pt-navy);
+}
+header#branding #search-type,
+header#branding input.search-vivo {
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .15);
+}
+header#branding #search-field input.search {
+    background: var(--pt-primary);
+    border-radius: 12px;
+}
+header#branding #search-field input.search:hover {
+    background: var(--pt-primary-dk);
+}
+footer {
+    background: linear-gradient(135deg, var(--pt-navy), var(--pt-navy-2));
+    color: #cbd3e1;
+    border-radius: 0 0 var(--pt-radius) var(--pt-radius);
+}
+footer p.copyright,
+footer p.copyright small,
+#footer-nav a,
+footer a {
+    color: #cbd3e1;
+}
+#footer-nav a:hover,
+footer a:hover {
+    color: #fff;
+}
+ul#footer-nav li {
+    border-right-color: rgba(255, 255, 255, .25);
+}
+
+/* ---- main content card ---- */
+#wrapper-content {
+    background: var(--pt-card);
+    border: 1px solid var(--pt-border);
+    border-radius: var(--pt-radius);
+    box-shadow: var(--pt-shadow);
+}
+
+/* ---- main menu: soft bar, active item as a white pill ---- */
+ul#main-nav {
+    background: var(--pt-card-soft);
+    border: 1px solid var(--pt-border);
+    border-radius: 14px;
+    margin: 4px auto;
+}
+#main-nav li {
+    background: none;
+}
+#main-nav li a {
+    color: var(--pt-muted);
+    line-height: 38px;
+    margin: 3px 2px;
+    border-radius: 10px;
+    font-weight: 500;
+}
+#main-nav li a:hover {
+    color: var(--pt-accent);
+}
+#main-nav li a.selected {
+    background: #fff;
+    color: var(--pt-accent);
+    margin-left: 2px;
+    border: 1px solid var(--pt-border);
+    box-shadow: 0 1px 4px rgba(17, 24, 39, .08);
+    line-height: 36px;
+}
+
+/* ---- inputs ---- */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="search"],
+select,
+textarea {
+    background: #fff;
+    border: 1px solid #d8dee9;
+    border-radius: 10px;
+    color: var(--pt-text);
+    font-family: inherit;
+}
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+input[type="search"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--pt-accent);
+    box-shadow: 0 0 0 3px rgba(74, 34, 201, .15);
+}
+label { color: var(--pt-navy-2); }
+
+/* ---- buttons (blue, rounded, flat) ---- */
+.verbose-toggle,
+.verbose-toggle:visited,
+#showAddFormButton,
+#showAddFormButton:visited,
+input.submit,
+input.submit:visited,
+input#submit,
+input#submit:visited,
+input.form-button,
+input.form-button:visited,
+.button,
+.button:visited,
+.blue.button,
+.blue.button:visited {
+    background: var(--pt-primary);
+    background-image: none;
+    color: #fff;
+    border: 0;
+    border-radius: 10px;
+    font-family: inherit;
+    font-weight: 500;
+    box-shadow: 0 1px 3px rgba(47, 95, 203, .35);
+}
+input.submit:hover,
+input#submit:hover,
+.button:hover,
+.blue.button:hover,
+#showAddFormButton:hover {
+    background: var(--pt-primary-dk);
+    color: #fff;
+}
+.green.button,
+.green.button:visited {
+    background: var(--pt-green);
+    background-image: none;
+}
+.green.button:hover {
+    background: #257e57;
+}
+
+/* ---- cards: search hits, property groups ---- */
+ul.searchhits > li {
+    background: var(--pt-card);
+    border: 1px solid var(--pt-border);
+    border-radius: var(--pt-radius);
+    box-shadow: var(--pt-shadow);
+    padding: 14px 18px;
+    margin-bottom: 12px;
+}
+ul.searchhits > li a {
+    color: var(--pt-navy-2);
+    font-weight: 500;
+}
+ul.searchhits > li a:hover {
+    color: var(--pt-accent);
+}
+ul.searchhits .snippet,
+ul.searchhits .person-positions {
+    color: var(--pt-muted);
+}
+
+/* ---- search filters: chips + paging ---- */
+input[type=radio]:checked + label,
+input[type=checkbox]:checked + label,
+.checked-search-input-label {
+    background-color: var(--pt-accent);
+    color: #fff;
+    border-radius: 6px;
+}
+input[type=radio]:not(:checked) + label,
+input[type=checkbox]:not(:checked) + label {
+    background-color: #eef1f7;
+    color: #3a4256;
+    border-radius: 6px;
+}
+.unchecked-selected-search-input-label {
+    background-color: #eef1f7 !important;
+    color: #3a4256 !important;
+}
+.ptcris-facet > summary,
+.ptcris-facet > summary:hover {
+    color: var(--pt-navy-2);
+}
+.ptcris-facet > summary::after {
+    color: var(--pt-accent);
+}
+.ptcris-facet {
+    border-bottom-color: var(--pt-border);
+}
+#wrapper-content:has(> #filter-groups) > .filter-area {
+    background: var(--pt-card-soft);
+    border-color: var(--pt-border);
+    border-radius: var(--pt-radius);
+}
+.searchpages a { color: var(--pt-accent); }
+.searchpages span {
+    background: var(--pt-accent-soft);
+    color: var(--pt-accent);
+    border-radius: 6px;
+}
+.pagination li.selectedNavPage { color: var(--pt-accent); }
+
+/* ---- profile pages ---- */
+#individual-info h1.fn,
+#individual-intro h1 {
+    color: var(--pt-navy-2);
+    font-weight: 700;
+}
+section.property-group h2,
+#menupage-content h4 {
+    color: var(--pt-accent-dk);
+    font-weight: 700;
+}
+#property-group-menu {
+    background: var(--pt-card-soft);
+    border: 1px solid var(--pt-border);
+    border-radius: 14px;
+}
+#property-group-menu a { color: var(--pt-muted); font-weight: 500; }
+#property-group-menu a:hover,
+#property-group-menu li.selected a { color: var(--pt-accent); }
+
+/* ---- portal pages (Projects, People, ...): beat the inline <style> ---- */
+.portal-page .portal-card {
+    background: var(--pt-card-soft);
+    border: 1px solid var(--pt-border);
+    border-radius: 14px;
+    box-shadow: var(--pt-shadow);
+}
+.portal-page .portal-intro { color: var(--pt-muted); }
+.portal-page .portal-options-title { color: var(--pt-navy-2); }
+.portal-page .portal-buttons a,
+.portal-page .portal-browse a {
+    background: var(--pt-primary);
+    border-radius: 10px;
+    font-weight: 500;
+    box-shadow: 0 1px 3px rgba(47, 95, 203, .35);
+}
+.portal-page .portal-buttons a:hover,
+.portal-page .portal-browse a:hover {
+    background: var(--pt-primary-dk);
+}
+.portal-page .portal-browse a {
+    background: var(--pt-navy-2);
+    box-shadow: none;
+}
+.portal-page .portal-browse a:hover { background: var(--pt-navy); }
+.portal-page .portal-info {
+    background: var(--pt-card);
+    border: 1px solid var(--pt-border);
+    border-radius: 14px;
+    box-shadow: var(--pt-shadow);
+}
+
+
+/* ---- group headings in search results (js/search-grouping.js) ---- */
+ul.searchhits > li.group-heading {
+    background: none;
+    border: 0;
+    border-bottom: 2px solid var(--pt-accent);
+    border-radius: 0;
+    box-shadow: none;
+    padding: 18px 2px 6px;
+    margin: 10px 0 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+ul.searchhits > li.group-heading:first-child {
+    padding-top: 4px;
+    margin-top: 0;
+}
+.group-heading .group-title {
+    color: var(--pt-navy-2);
+    font-size: 1.15em;
+    font-weight: 700;
+}
+.group-heading .group-count {
+    color: var(--pt-muted);
+    font-size: .85em;
+}
+.search-type {
+    margin-left: 8px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--pt-accent-soft);
+    color: var(--pt-accent);
+    font-size: .8em;
+}
+
+/* ---- project search card: date block on the left, details on the right ----
+   date block = TeslaRIS cover background (pattern drawn by js/ptcris-cover.js), period large in the centre */
+.project-card { display: flex; gap: 16px; align-items: stretch; }
+.project-date {
+    position: relative; overflow: hidden; box-sizing: border-box;
+    flex: 0 0 140px; min-height: 96px; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 12px 8px; text-align: center;
+    background: #f8fafc; border: 1px solid rgba(226, 232, 240, .8); border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+}
+.pt-cover-pattern { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.project-date-sep { opacity: .6; }
+.project-body { flex: 1 1 auto; min-width: 0; }
+.project-title { margin: 0 0 4px; font-size: 17px; font-weight: 700; }
+.project-authors { font-size: 15px; margin-bottom: 6px; }
+.project-description { font-size: 13px; line-height: 1.4; margin: 0; }
+@media (max-width: 600px) { .project-card { flex-direction: column; } .project-date { flex-basis: auto; } }
+
+
+.searchResultsHeader {
+    width: 100%;
+}
+/* reset.css sets color/font-size on span, so the date block's spans must be set explicitly */
+.project-date span {
+    position: relative; z-index: 1;
+    color: #1e293b; font-size: 20px; font-weight: 700; line-height: 1.3;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.project-date span.project-date-sep { font-size: 16px; font-weight: 400; line-height: 1.1; }
+.project-card .project-title a { font-size: inherit; }
+
+
+/* ================================================================== */
+/* PROFILE PAGES (themes/ptcris/templates/individual*.ftl)              */
+/*   VIVO layout (main column | sidebar), white rounded cards on the   */
+/*   light page background, outlined white buttons.                    */
+/*   .pt-profile     grid: .pt-main (cards) | .pt-side (sidebar)       */
+/* ================================================================== */
+
+:root {
+    --pt-row-line:   #edf0f5;
+    /* icons (used as masks, so they take the colour of the element) */
+    --pt-icon-doc:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 7V3.5L18.5 9zM8 13h8v2H8zm0 4h8v2H8z'/%3E%3C/svg%3E");
+    --pt-icon-person: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z'/%3E%3C/svg%3E");
+    --pt-icon-org:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3 2 8v2h20V8zM4 12v6h3v-6zm6.5 0v6h3v-6zM17 12v6h3v-6zM2 20v2h20v-2z'/%3E%3C/svg%3E");
+    --pt-icon-chart:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 3h2v16h16v2H3zm4 10h3v4H7zm5-5h3v9h-3zm5 3h3v6h-3z'/%3E%3C/svg%3E");
+}
+
+/* the profile cards sit directly on the page background */
+#wrapper-content:has(.pt-profile) {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.pt-profile {
+    display: grid;
+    margin-top: 10px;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 20px;
+    align-items: start;
+    margin-bottom: 28px;
+}
+/* no sidebar content: the main column takes the full width */
+.pt-profile.pt-no-side { grid-template-columns: minmax(0, 1fr); }
+.pt-main, .pt-side { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.pt-profile a { text-decoration: none; }
+.pt-profile a:hover { text-decoration: underline; }
+
+/* ---- cards ---- */
+.pt-card, .pt-side-card {
+    background: var(--pt-card);
+    border: 1px solid var(--pt-border);
+    border-radius: var(--pt-radius);
+    box-shadow: var(--pt-shadow);
+    padding: 20px 24px;
+}
+.pt-values, .pt-list { list-style: none; margin: 0; padding: 0; }
+
+/* main card heading: title with a small icon, line below */
+.pt-card > h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 12px;
+    padding: 0 0 10px;
+    border-bottom: 1px solid var(--pt-border);
+    color: var(--pt-navy-2);
+    font-size: 18px;
+    font-weight: 700;
+}
+.pt-card > h2::before {
+    content: "";
+    flex: 0 0 18px;
+    height: 18px;
+    background: var(--pt-accent);
+    -webkit-mask: var(--pt-icon-doc) center / contain no-repeat;
+            mask: var(--pt-icon-doc) center / contain no-repeat;
+}
+.pt-affiliations > h2::before { -webkit-mask-image: var(--pt-icon-org);    mask-image: var(--pt-icon-org); }
+#pt-authors > h2::before,
+#pt-team > h2::before,
+#pt-people > h2::before,
+#pt-researchers > h2::before  { -webkit-mask-image: var(--pt-icon-person); mask-image: var(--pt-icon-person); }
+#pt-sub-organizations > h2::before { -webkit-mask-image: var(--pt-icon-org); mask-image: var(--pt-icon-org); }
+
+/* ---- intro card: photo, name, title ---- */
+.pt-profile #individual-intro {
+    width: auto;
+    float: none;
+    display: flex;
+    gap: 22px;
+    align-items: flex-start;
+    margin: 0;
+}
+.pt-profile #individual-intro #share-contact { float: none; width: auto; flex: 0 0 auto; padding: 0; margin: 0; }
+.pt-profile #individual-intro #photo-wrapper { float: none; }
+.pt-profile #individual-intro #photo-wrapper img.individual-photo {
+    width: 120px;
+    height: 120px;
+    max-width: none;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--pt-border);
+}
+/* organization logos: whole image, not cropped */
+.pt-profile #individual-intro.pt-logo #photo-wrapper img.individual-photo { object-fit: contain; background: #fff; }
+.pt-profile #individual-intro #individual-info { float: none; width: auto; flex: 1 1 auto; min-width: 0; padding: 0; }
+.pt-profile #individual-intro h1,
+.pt-profile #individual-intro h1.fn {
+    margin: 4px 0 6px;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--pt-navy-2);
+}
+.pt-profile #individual-intro h1 .fn { font-size: inherit; font-weight: inherit; color: inherit; }
+.pt-profile #individual-intro span.display-title,
+.pt-profile #individual-intro .most-specific-type { border-left: 0; padding-left: 0; margin-left: 0; }
+.pt-profile #preferredTitle,
+.pt-profile #individual-intro .display-title,
+.pt-profile #individual-intro span.subclass-property-list,
+.pt-profile #individual-intro .most-specific-type {
+    color: var(--pt-muted);
+    font-size: 16px;
+}
+
+.pt-description { margin-top: 10px; color: var(--pt-muted); font-size: 15px; line-height: 1.5; }
+
+/* ---- affiliations: positions | bio ---- */
+.pt-affiliations-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); column-gap: 28px; }
+/* no bio (or no positions): one column */
+.pt-affiliations-body:not(:has(.individual-overview)),
+.pt-affiliations-body:not(:has(.pt-affiliations-positions li)) { grid-template-columns: 1fr; }
+.pt-affiliations-body:not(:has(.individual-overview)) .pt-affiliations-bio:not(:has(h2)),
+.pt-affiliations-body:not(:has(.pt-affiliations-positions li)) .pt-affiliations-positions:not(:has(h2)) { display: none; }
+.pt-affiliations-positions h2#relatedBy { display: none; }   /* heading "positions" -> "Affiliations" above */
+.pt-affiliations-positions ul { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.pt-affiliations-positions li { padding: 6px 0; border-bottom: 1px solid var(--pt-row-line); }
+.pt-affiliations-positions li:last-child { border-bottom: 0; }
+.pt-affiliations-bio { position: relative; font-size: 14px; line-height: 1.55; color: var(--pt-text); }
+.pt-affiliations-bio .individual-overview { padding-top: 2px; }
+.pt-copy { float: right; margin-top: 12px; }
+.pt-copied { background: var(--pt-green) !important; border-color: var(--pt-green) !important; color: #fff !important; }
+
+/* ---- list rows (publications, authors) ---- */
+.pt-list > li,
+.pt-list .subclass-property-list > li {
+    padding: 8px 2px;
+    border-bottom: 1px solid var(--pt-row-line);
+    font-size: 14px;
+    line-height: 1.5;
+}
+.pt-list > li:last-child,
+.pt-list .subclass-property-list > li:last-child { border-bottom: 0; }
+.pt-list a { color: var(--pt-navy-2); font-weight: 500; }
+.pt-list a:hover { color: var(--pt-accent); }
+/* collated lists: the subclass name as a small soft label */
+.pt-list > li.subclass { padding: 6px 0 0; border-bottom: 0; }
+.pt-list li.subclass > h3 {
+    display: inline-block;
+    margin: 4px 0 2px;
+    padding: 2px 10px;
+    border-radius: 6px;
+    background: var(--pt-accent-soft);
+    color: var(--pt-accent);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+.pt-list .subclass-property-list { list-style: none; margin: 0; padding: 0; }
+
+/* related rows from data getters (other activities / projects): type and years after the title */
+.pt-related .pt-type { margin-left: 6px; color: var(--pt-muted); font-size: 13px; }
+.pt-related .pt-date {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 1px 8px;
+    border-radius: 6px;
+    background: var(--pt-card-soft);
+    border: 1px solid var(--pt-border);
+    color: var(--pt-navy-2);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* description with a "Copy" button */
+.pt-text li { font-size: 14px; line-height: 1.6; }
+.pt-text-card::after { content: ""; display: block; clear: both; }
+
+/* long lists scroll inside the card */
+#pt-publications .pt-list, #pt-authors .pt-list, #pt-team .pt-list,
+#pt-people .pt-list, #pt-sub-organizations .pt-list, #pt-researchers .pt-list,
+.pt-related .pt-list { max-height: 520px; overflow: auto; }
+
+/* ---- research output: abstract, keywords ---- */
+.pt-abstract, .pt-abstract li { font-size: 15px; line-height: 1.6; list-style: none; }
+.pt-keywords { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+.pt-keywords h2 { margin: 0 0 8px; color: var(--pt-navy-2); font-size: 15px; font-weight: 700; }
+.pt-keywords .pt-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.pt-keywords .pt-list > li {
+    padding: 2px 10px;
+    border: 1px solid var(--pt-border);
+    border-radius: 6px;
+    background: var(--pt-card-soft);
+    font-size: 13px;
+}
+.pt-keywords .pt-list a { color: inherit; }
+
+/* ---- sidebar: label + value ---- */
+.pt-side-card { padding: 14px 18px; }
+.pt-side-card h3 { margin: 0 0 4px; color: var(--pt-navy-2); font-size: 15px; font-weight: 700; }
+.pt-side-card h4 { margin: 8px 0 2px; color: var(--pt-muted); font-size: 12px; font-weight: 500; }
+.pt-values li { padding: 2px 0; color: var(--pt-text); font-size: 14px; line-height: 1.45; }
+.pt-values a { color: var(--pt-accent); }
+
+/* indicators: label + link with a small chart icon */
+.pt-indicators h3 { margin: 0 0 2px; }
+.pt-indicators p { margin: 0 0 12px; }
+.pt-indicators p:last-child { margin-bottom: 0; }
+.pt-indicators a { display: inline-flex; gap: 6px; align-items: baseline; color: var(--pt-accent); font-size: 14px; }
+.pt-indicators a::before {
+    content: "";
+    flex: 0 0 14px;
+    height: 14px;
+    align-self: center;
+    background: currentColor;
+    -webkit-mask: var(--pt-icon-chart) center / contain no-repeat;
+            mask: var(--pt-icon-chart) center / contain no-repeat;
+}
+
+/* organization visualizations / reports, concept vocabulary: the VIVO markup inside a sidebar card */
+.pt-visualizations > div, .pt-visualizations > section { margin: 0 0 10px; padding: 0; width: auto; float: none; }
+.pt-visualizations > :last-child { margin-bottom: 0; }
+.pt-visualizations h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; }
+.pt-visualizations h3 img { width: 20px; height: 20px; }
+.pt-vocabulary h2.mainPropGroup { margin: 0 0 4px; color: var(--pt-navy-2); font-size: 15px; font-weight: 700; }
+.pt-vocabulary ul { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+
+/* ---- buttons: outlined white ---- */
+.pt-cq { display: flex; flex-wrap: wrap; gap: 10px; }
+.pt-pill,
+button.pt-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 16px;
+    border: 1px solid #d8dee9;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--pt-navy-2);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(17, 24, 39, .08);
+    transition: border-color .15s, color .15s, box-shadow .15s;
+}
+.pt-cq .pt-pill { flex: 1 1 200px; }
+.pt-pill:hover, .pt-pill:focus {
+    border-color: var(--pt-accent);
+    color: var(--pt-accent);
+    box-shadow: 0 2px 8px rgba(74, 34, 201, .12);
+}
+.pt-downloads {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    background: var(--pt-card);
+    border: 1px solid var(--pt-border);
+    border-radius: var(--pt-radius);
+    color: var(--pt-muted);
+    font-size: 14px;
+}
+.pt-downloads span { margin-right: auto; font-weight: 500; }
+
+/* ---- property group tabs (all profile pages): soft bar, selected tab as a white pill ----
+   markup: ul.propertyTabsList > li.selectedGroupTab | li.nonSelectedGroupTab | li.groupTabSpacer
+   (classes switched by js/individual/propertyGroupControls.js) */
+ul.propertyTabsList {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+    margin: 24px 0 0;
+    padding: 5px;
+    list-style: none;
+    background: var(--pt-card-soft);
+    border: 1px solid var(--pt-border);
+    border-radius: 14px;
+}
+ul.propertyTabsList li.groupTabSpacer { display: none; }
+ul.propertyTabsList li.selectedGroupTab,
+ul.propertyTabsList li.nonSelectedGroupTab {
+    float: none;
+    width: auto;
+    margin: 0;
+    padding: 9px 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: none;
+    color: var(--pt-muted);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: color .15s, background-color .15s;
+}
+ul.propertyTabsList li.nonSelectedGroupTab:hover { color: var(--pt-accent); }
+ul.propertyTabsList li.selectedGroupTab {
+    background: #fff;
+    border-color: var(--pt-border);
+    color: var(--pt-accent);
+    box-shadow: 0 1px 4px rgba(17, 24, 39, .08);
+    cursor: default;
+}
+#wrapper-content:has(.pt-profile) section.property-group {
+    background: var(--pt-card);
+    border: 1px solid var(--pt-border);
+    border-radius: var(--pt-radius);
+    box-shadow: var(--pt-shadow);
+    padding: 16px 24px;
+    margin: 12px 0 20px;
+    width: auto;                 /* individual.css: width 95%, centred */
+    box-sizing: border-box;
+}
+
+@media (max-width: 760px) {
+    .pt-profile, .pt-affiliations-body, .pt-keywords { grid-template-columns: 1fr; }
+    .pt-profile #individual-intro { flex-direction: column; align-items: center; text-align: center; }
+    .pt-profile #individual-intro h1 { font-size: 24px; }
+}
+
+/* print / "PDF" button: only the profile */
+@media print {
+    header#branding, #footer, footer, nav#menu, .pt-cq, .pt-downloads, #individual-tools-people,
+    ul.propertyTabsList, .property-tabs, section.property-group, #iconControlsLeftSide, #iconControlsVitro,
+    .pt-copy, .admin-panel { display: none !important; }
+    .pt-profile { grid-template-columns: minmax(0, 1fr) 240px; }
+    .pt-card, .pt-side-card { box-shadow: none; border: 1px solid #ccc; }
+    #pt-publications .pt-list, #pt-authors .pt-list, #pt-team .pt-list, #pt-people .pt-list,
+    #pt-sub-organizations .pt-list, #pt-researchers .pt-list, .pt-related .pt-list { max-height: none; overflow: visible; }
+}

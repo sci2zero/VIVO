@@ -1,0 +1,1308 @@
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix uil-data: <http://vivoweb.org/ontology/vitro/ui-label/individual#> .
+@prefix uil:  <http://vivoweb.org/ontology/vitro/ui-label/vocabulary#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+
+uil-data:intro_filtersearch.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Filtrar búsqueda"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "intro_filtersearch" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:leadership_role.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Papel de liderazgo"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "leadership_role" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:view.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "ver"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "view" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:place_of_grant.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Lugar de subvención"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "place_of_grant" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:select_award.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Premio seleccionado"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "select_award" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:service_provider_role.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Rol proveedor de servicios"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "service_provider_role" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:first_name.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Primer nombre"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "first_name" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:menu_contactus.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Contáctanos"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "menu_contactus" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:address_street_three.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "dirección calle tres"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "address_street_three" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:reviewer_role.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Rol de revisor"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "reviewer_role" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:menu_termuse.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Términos de uso"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "menu_termuse" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:unable_to_handle_position_editing.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Esta forma no es capaz de manejar la edición de esta posición, debido a que está asociada con múltiples posiciones particulares."@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "unable_to_handle_position_editing" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:attendee_capitalized.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Asistente"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "attendee_capitalized" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:placeholder_image.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "imagen de marcador de posición"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "placeholder_image" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:identity_user.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "usuario"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "identity_user" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:last_publication.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Última publicación"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "last_publication" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:password.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "contraseña"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "password" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:unable_to_handle_grant_editing.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Esta forma no es capaz de manejar la edición de esta subvención, debido a que se encuentra asociada con múltiples subvenciones individuales."@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "unable_to_handle_grant_editing" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:countries_and_regions.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "países y regiones."@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "countries_and_regions" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:menu_logout.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Finalizar sesión"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "menu_logout" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:identity_edit.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Editar página"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "identity_edit" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:to.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "a"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "to" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:grant_type.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Tipo de subvención"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "grant_type" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:identity_myaccount.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Mi cuenta"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "identity_myaccount" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:no_faculty_found.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "No se han encontrado miembros en la facultad."@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "no_faculty_found" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:statewide_locations.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "lugares en todo el estado."@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "statewide_locations" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:province_or_region.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Provincia o región"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "province_or_region" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:menu_support.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Soporte"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "menu_support" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:researchers_in.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "investigadores en"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "researchers_in" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:last_name.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Apellido"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "last_name" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:add_capitalized.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Añadir"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "add_capitalized" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:indiv_foafperson_for.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "para"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "indiv_foafperson_for" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:intro_para2.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Explore o busque información sobre las personas, departamentos, cursos, becas y publicaciones."@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "intro_para2" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:grant_entry_for.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Permitir la entrada de"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "grant_entry_for" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:identity_title.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "VIVO | conectar compartir descubrir"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "identity_title" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:profile_capitalized.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Perfil"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "profile_capitalized" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:change_selection.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "cambiar selección"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "change_selection" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:faculty_memberships.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Participación en la facultad"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "faculty_memberships" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:create_capitalized.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Crear"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "create_capitalized" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:identity_admin.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Administrador del sitio"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "identity_admin" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:collection_capitalized.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Colección"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "collection_capitalized" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:countries.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "países"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "countries" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:menu_loginfull.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Iniciar sesión para administrar este sitio"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "menu_loginfull" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:view_all_departments.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "ver todos los departamentos académicos"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "view_all_departments" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:identity_myprofile.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Mi perfil"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "identity_myprofile" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:map_state_string.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "estado."@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "map_state_string" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:grants_text_three.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Esto crearía una página que utilice about.ftl como el cuerpo. Se accede a la página a través de /about y anularía todas las asignaciones de servlet mapeados en web.xml."@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "grants_text_three" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:menu_powered.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Desarrollado por"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "menu_powered" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:view_all_members_of_org.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Ver todos los miembros de esta organización."@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "view_all_members_of_org" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:email_address.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Dirección de correo clectrónico"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "email_address" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:view_all_faculty.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "ver todos los profesores"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "view_all_faculty" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:enter_new_role_value.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Por favor, introduzca un nuevo valor en el campo Rol."@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "enter_new_role_value" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:indiv_foafperson_return.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "volver a"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "indiv_foafperson_return" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:edit_mailing_address.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Editar dirección postal"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "edit_mailing_address" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:collection_or_series.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "collection_or_series" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:years_participation_in.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Años de participación en"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "years_participation_in" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:manage_publications_link.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "manage_publications_link" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:menu_welcomestart.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Bienvenido"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "menu_welcomestart" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:grant_date.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Fecha de concesión"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "grant_date" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:address_label.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "etiqueta de dirección"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "address_label" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:first_publication.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Primera publicación"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "first_publication" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:faculty_who_are_members_of_org.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Aquí están los profesores del departamento de {0} que son miembros de esta organización."@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "faculty_who_are_members_of_org" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:limit_search.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "limitar la búsqueda"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "limit_search" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:full_name.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Nombre completo"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "full_name" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:menu_version.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Versión"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "menu_version" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:identity_index.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Inicio"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "identity_index" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:currently_no_researchers.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Actualmente no hay investigadores con un enfoque geográfico definido."@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "currently_no_researchers" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:intro_searchvivo.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Buscar en VIVO"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "intro_searchvivo" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:menu_copyright.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "derechos de autor"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "menu_copyright" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:no_departments_found.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "No se han encontrado departamentos académicos."@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "no_departments_found" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:loading_website_image.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Cargando imagen del sitio web"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "loading_website_image" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:last_grant.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Última beca"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "last_grant" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:grants_text_one.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Este cuerpo es de la plantilla en el archivo vivo/productMods/templates/freemarker/body/menupage/grants.ftl. En el modelo de presentación, la página de becas muestra: la propiedad requiresBodyTemplate que define que la página de becas anula la plantilla predeterminada. La plantilla predeterminada de estas páginas está en /vitro/webapp/web/templates/freemarker/cuerpo/menupage/menupage.ftl"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "grants_text_one" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:no_grants_for.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "De momento no hay subvenciones para"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "no_grants_for" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:map_states_string.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "estados."@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "map_states_string" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:first_grant.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Primera beca"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "first_grant" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:grants_in_vivo.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "subvenciones en VIVO"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "grants_in_vivo" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:regions.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "regiones"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "regions" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:display_more.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "más"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "display_more" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:loading_data.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "cargando datos"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "loading_data" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:grants_two.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Esta técnica podría usarse para definir las páginas sin elementos de menú, que obtienen su contenido a partir de una plantilla FreeMarker. Un ejemplo sería la página acerca de."@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "grants_two" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:create_entry.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Crear entrada"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "create_entry" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:organizer_role.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Rol de organizador"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "organizer_role" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:address_street_one.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "dirección calle uno"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "address_street_one" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:intro_para1.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "VIVO es una herramienta de descubrimiento de investigación centrada en permitir la colaboración entre científicos de todas las disciplinas."@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "intro_para1" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:menu_about.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Acerca de"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "menu_about" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:address_street_two.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "dirección calle dos"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "address_street_two" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:vivo_profile.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Perfil de VIVO"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "vivo_profile" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:research_area.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "área de investigación"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "research_area" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:currently_no_papers_for.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "De momento no hay {0} papeles para"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "currently_no_papers_for" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:researchers.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "investigadores"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "researchers" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:menu_login.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Iniciar sesión"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "menu_login" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:intro_title.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Bienvenido a VIVO"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "intro_title" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:return_to_grant.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Volver a conceder"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "return_to_grant" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+# ---- profile pages (individual--foaf-person.ftl, individual--bibo-document.ftl)
+
+
+uil-data:ptcris_related_searches.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Related searches"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_related_searches" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_indicator.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Indicator"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_indicator" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_download_data.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Download data"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_download_data" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_affiliations.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Affiliations"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_affiliations" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_copy.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Copy"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_copy" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_publications.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Publications"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_publications" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_author_identifier.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Author Identifier"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_author_identifier" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_degrees.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Degree(s)"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_degrees" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_education.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Education"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_education" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_scientific_domains.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Scientific Domains"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_scientific_domains" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_cq_people_research.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Find people with research that matches these terms"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_cq_people_research" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_cq_people_activities.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Find people with activities that match these terms"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_cq_people_activities" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_cq_people_review.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Find people that can review work within this context"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_cq_people_review" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_cq_projects_domain.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Find projects in the same scientific domains"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_cq_projects_domain" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_ind_researchers_domain.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Researchers in this scientific domain"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_ind_researchers_domain" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_cq_people_topic.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "People researching this topic"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_cq_people_topic" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_cq_related_projects.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Related projects on this topic"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_cq_related_projects" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_cq_related_outputs.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Other research outputs on this topic"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_cq_related_outputs" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_ind_outputs_total.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Research outputs on this topic"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_ind_outputs_total" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_ind_outputs_per_org.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Research outputs on this topic per organization"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_ind_outputs_per_org" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_abstract.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Abstract"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_abstract" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_keywords.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Keywords"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_keywords" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_related_keywords.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Related Keywords"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_related_keywords" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_authors.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Authors"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_authors" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_issue_date.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Issue Date"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_issue_date" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_publisher.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Publisher"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_publisher" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_published_in.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Published in"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_published_in" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+# ---- project and activity pages (individual--vivo-project.ftl, individual--vivo-presentation.ftl)
+
+uil-data:ptcris_description.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Description"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_description" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_other_activities.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Other activities"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_other_activities" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_other_projects.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Other projects of the team"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_other_projects" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_role_performed.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Role performed"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_role_performed" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_team.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Team"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_team" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_date.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Date"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_date" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_period.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Period"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_period" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_event.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Event"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_event" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_funding.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Funding"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_funding" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_research_topics.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Research topics"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_research_topics" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_geographic_focus.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Geographic focus"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_geographic_focus" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_ind_activities_domain.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Activities in this scientific domain"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_ind_activities_domain" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_ind_projects_domain.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Projects in this scientific domain"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_ind_projects_domain" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+# ---- organization, concept and default pages (individual--foaf-organization.ftl, individual--skos-concept.ftl, individual.ftl)
+
+uil-data:ptcris_overview.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Overview"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_overview" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_people.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "People"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_people" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_sub_organizations.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Sub-organizations"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_sub_organizations" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_part_of.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Part of"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_part_of" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_address.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Address"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_address" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_location.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Location"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_location" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_broader.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Broader concepts"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_broader" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_narrower.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Narrower concepts"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_narrower" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_related_concepts.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Related concepts"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_related_concepts" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_researchers.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Researchers in this area"@es ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_researchers" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .

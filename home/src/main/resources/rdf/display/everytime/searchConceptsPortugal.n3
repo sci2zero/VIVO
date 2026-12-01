@@ -1,0 +1,131 @@
+# $This file is distributed under the terms of the license in LICENSE$
+#
+# Research topics (skos:Concept) in the search (PTCRIS).
+#
+#   1. concepts_ss  - the stock modifier (searchFieldsConfigurationVivo.n3) only follows
+#                     vivo:hasSubjectArea. hasResearchArea is NOT a sub-property of it (both are
+#                     sub-properties of vivo:hasAssociatedConcept), so research areas are added here.
+#   2. ALLTEXT      - the labels of the concepts are added to the free text, so a keyword typed on
+#                     the People page ("physics") also finds people tagged with that concept.
+#   3. filter       - /search?querytext=*&filters_concepts=concepts:<concept URI>
+#                     (also shown as a facet in the search sidebar).
+#   4. page data    - the People and Projects pages get the list of concepts in use (variable
+#                     "conceptOptions": rows with ?topic = URI and ?topicLabel) for the type-ahead
+#                     in menupage--portalPage.ftl. (Vitro's /autocomplete is not usable here: it
+#                     needs a logged-in role.)
+#
+# This file is in "everytime" so it is reloaded on every start.
+# After changing it: restart Tomcat, then Site Admin -> Rebuild search index.
+
+@prefix :       <http://vitro.mannlib.cornell.edu/ns/vitro/ApplicationSetup#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix vitro-search: <https://vivoweb.org/ontology/vitro-search#> .
+@prefix search-ind:   <https://vivoweb.org/ontology/vitro-search-individual/> .
+@prefix display: <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#> .
+@prefix local:   <http://vitro.mannlib.cornell.edu/ns/vitro/siteConfig/> .
+
+# ---------------------------------------------------------------- index fields
+
+:conceptsModifier_researchArea
+    a   <java:edu.cornell.mannlib.vitro.webapp.searchindex.documentBuilding.SelectQueryDocumentModifier> ,
+        <java:edu.cornell.mannlib.vitro.webapp.searchindex.documentBuilding.DocumentModifier> ;
+    rdfs:label "concepts filter (research areas)" ;
+    :hasTargetField "concepts_ss" ;
+    :hasSelectQuery """
+        PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX vivo: <http://vivoweb.org/ontology/core#>
+        SELECT DISTINCT ?concept
+        WHERE {
+            ?uri vivo:hasResearchArea ?concept .
+            ?concept rdf:type <http://www.w3.org/2004/02/skos/core#Concept> .
+            # already added by the stock modifier
+            FILTER NOT EXISTS { ?uri vivo:hasSubjectArea ?concept }
+        }
+""" .
+
+:conceptsModifier_labelsInText
+    a   <java:edu.cornell.mannlib.vitro.webapp.searchindex.documentBuilding.SelectQueryDocumentModifier> ,
+        <java:edu.cornell.mannlib.vitro.webapp.searchindex.documentBuilding.DocumentModifier> ;
+    rdfs:label "concept labels in free text" ;
+    :hasTargetField "ALLTEXT" ;
+    :hasTargetField "ALLTEXTUNSTEMMED" ;
+    :hasSelectQuery """
+        PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        PREFIX vivo: <http://vivoweb.org/ontology/core#>
+        SELECT DISTINCT ?label
+        WHERE {
+            { ?uri vivo:hasSubjectArea ?concept . }
+            UNION
+            { ?uri vivo:hasResearchArea ?concept . }
+            ?concept rdf:type <http://www.w3.org/2004/02/skos/core#Concept> .
+            ?concept rdfs:label ?label .
+        }
+""" .
+
+# ---------------------------------------------------------------- filter
+
+search-ind:field_concepts
+    a   vitro-search:SearchField ;
+    rdfs:label "Research topics"@en-US ;
+    vitro-search:indexField   "concepts_ss" ;
+    vitro-search:multivalued  true .
+
+search-ind:filter_concepts
+    a   vitro-search:Filter ;
+    rdfs:label "Research topic"@en-US ;
+    vitro-search:id            "concepts" ;
+    vitro-search:filterField   search-ind:field_concepts ;
+    vitro-search:facetResults  true ;
+    vitro-search:isUriValues   true ;
+    vitro-search:public        true .
+
+# show it with the other filters in the sidebar
+search-ind:filter_group_search_filters  vitro-search:contains  search-ind:filter_concepts .
+
+# ---------------------------------------------------------------- page data (concept type-ahead)
+# The pages display:People / display:Projects are declared in menu.n3 ("firsttime"); the data getters
+# are attached here ("everytime") so they apply without reinstalling.
+# People: only concepts used by a person. Projects: any concept in use (by anything).
+
+display:People    display:hasDataGetter  local:conceptOptionsPeople .
+display:Projects  display:hasDataGetter  local:conceptOptionsProjects .
+
+local:conceptOptionsPeople
+    a   <java:edu.cornell.mannlib.vitro.webapp.utils.dataGetter.SparqlQueryDataGetter> ;
+    display:saveToVar "conceptOptions" ;
+    display:query """
+        PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+        PREFIX vivo: <http://vivoweb.org/ontology/core#>
+        SELECT ?topic (MIN(STR(?l)) AS ?topicLabel)
+        WHERE {
+            ?person rdf:type foaf:Person .
+            { ?person vivo:hasResearchArea ?topic } UNION { ?person vivo:hasSubjectArea ?topic }
+            ?topic rdf:type <http://www.w3.org/2004/02/skos/core#Concept> .
+            ?topic rdfs:label ?l .
+        }
+        GROUP BY ?topic
+        ORDER BY ?topicLabel
+""" .
+
+local:conceptOptionsProjects
+    a   <java:edu.cornell.mannlib.vitro.webapp.utils.dataGetter.SparqlQueryDataGetter> ;
+    display:saveToVar "conceptOptions" ;
+    display:query """
+        PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        PREFIX vivo: <http://vivoweb.org/ontology/core#>
+        SELECT ?topic (MIN(STR(?l)) AS ?topicLabel)
+        WHERE {
+            # any concept in use (not only by projects): projects are rarely tagged with a topic,
+            # and the list would otherwise be empty
+            { ?subject vivo:hasResearchArea ?topic } UNION { ?subject vivo:hasSubjectArea ?topic }
+            ?topic rdf:type <http://www.w3.org/2004/02/skos/core#Concept> .
+            ?topic rdfs:label ?l .
+        }
+        GROUP BY ?topic
+        ORDER BY ?topicLabel
+""" .

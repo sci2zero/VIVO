@@ -14,12 +14,12 @@
 
 display:DefaultMenu
     a  display:MainMenu ;
-    display:hasElement display:EventsMenuItem ;
     display:hasElement display:HomeMenuItem ;
-    display:hasElement display:OrganizationsMenuItem ;
+    display:hasElement display:ProjectsMenuItem ;
+    display:hasElement display:FundingCallsMenuItem ;
     display:hasElement display:PeopleMenuItem ;
-    display:hasElement display:ResearchMenuItem ;
-    display:hasElement display:CapabilityMapMenuItem .
+    display:hasElement display:ResearchOutputsMenuItem ;
+    display:hasElement display:ActivitiesMenuItem .
 
 #### Menu Items for Default Menu ####
 
@@ -28,30 +28,32 @@ display:HomeMenuItem
     display:menuPosition 1;
     display:toPage display:Home .
 
-display:PeopleMenuItem
+display:ProjectsMenuItem
     a display:NavigationElement ;
     display:menuPosition 2;
-    display:toPage display:People .
+    display:toPage display:Projects .
 
-display:OrganizationsMenuItem
+display:FundingCallsMenuItem
     a display:NavigationElement ;
     display:menuPosition 3;
-    display:toPage display:Organizations .
+    display:toPage display:FundingCalls .
 
-display:ResearchMenuItem
+display:PeopleMenuItem
     a display:NavigationElement ;
     display:menuPosition 4;
-    display:toPage display:Research .
+    display:toPage display:People .
 
-display:EventsMenuItem
+display:ResearchOutputsMenuItem
     a display:NavigationElement ;
     display:menuPosition 5;
-    display:toPage display:Events .
+    display:toPage display:ResearchOutputs .
 
-display:CapabilityMapMenuItem
+display:ActivitiesMenuItem
     a display:NavigationElement ;
     display:menuPosition 6;
-    display:toPage display:CapabilityMap .
+    display:toPage display:Activities .
+
+#### Pages ####
 
 display:Home
     a display:HomePage ;
@@ -59,6 +61,38 @@ display:Home
     display:urlMapping "/" ;
     display:hasDataGetter display:homeDataGetter;
     display:cannotDeletePage "true" .
+
+# The five portal pages share one body template that renders, per page
+# (keyed by urlMapping): a header with 4 search shortcut buttons, an info
+# div (TODO: iframe) and a "Browse" button that opens a search for all data.
+# See menupage--portalPage.ftl
+
+display:Projects
+    a display:Page ;
+    display:urlMapping "/projects" ;
+    display:requiresBodyTemplate "menupage--portalPage.ftl" .
+
+display:FundingCalls
+    a display:Page ;
+    display:urlMapping "/funding-calls" ;
+    display:requiresBodyTemplate "menupage--portalPage.ftl" .
+
+display:People
+    a display:Page ;
+    display:urlMapping "/people" ;
+    display:requiresBodyTemplate "menupage--portalPage.ftl" .
+
+display:ResearchOutputs
+    a display:Page ;
+    display:urlMapping "/research-outputs" ;
+    display:requiresBodyTemplate "menupage--portalPage.ftl" .
+
+display:Activities
+    a display:Page ;
+    display:urlMapping "/activities" ;
+    display:requiresBodyTemplate "menupage--portalPage.ftl" .
+
+# Pages kept (not in the menu) so existing links and visualisations still work.
 
 display:Events
     a display:Page ;
@@ -74,13 +108,6 @@ display:Organizations
     display:urlMapping "/organizations";
     display:hasDataGetter display:organizationsDataGetter .
 
-display:People
-    a display:Page ;
-    a display:ClassGroupPage;
-    display:forClassGroup vivoweb:vitroClassGrouppeople ;
-    display:urlMapping "/people" ;
-   	display:hasDataGetter display:peopleDataGetter .
-
 display:Research
     a display:Page ;
     a display:ClassGroupPage;
@@ -94,11 +121,6 @@ display:CapabilityMap
     display:hasDataGetter display:capabilityMapDataGetter .
 
 #The data getter objects used above
-display:peopleDataGetter
-      a <java:edu.cornell.mannlib.vitro.webapp.utils.dataGetter.ClassGroupPageData>;
-      display:forClassGroup
-              vivoweb:vitroClassGrouppeople .
-
 display:researchDataGetter
       a <java:edu.cornell.mannlib.vitro.webapp.utils.dataGetter.ClassGroupPageData>;
       display:forClassGroup

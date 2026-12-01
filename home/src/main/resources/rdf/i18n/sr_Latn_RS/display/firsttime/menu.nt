@@ -14,3 +14,11 @@
 <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#CapabilityMap> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#title> "Mapa sposobnosti"@sr-Latn-RS .
 
 <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#capabilityMapDataGetter> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#htmlValue> "Mapa sposobnosti"@sr-Latn-RS .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#ProjectsMenuItem> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#linkText> "Projects"@sr-Latn-RS .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#Projects> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#title> "Projects"@sr-Latn-RS .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#FundingCallsMenuItem> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#linkText> "Funding Calls"@sr-Latn-RS .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#FundingCalls> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#title> "Funding Calls"@sr-Latn-RS .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#ResearchOutputsMenuItem> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#linkText> "Research Outputs"@sr-Latn-RS .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#ResearchOutputs> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#title> "Research Outputs"@sr-Latn-RS .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#ActivitiesMenuItem> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#linkText> "Activities"@sr-Latn-RS .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#Activities> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#title> "Activities"@sr-Latn-RS .

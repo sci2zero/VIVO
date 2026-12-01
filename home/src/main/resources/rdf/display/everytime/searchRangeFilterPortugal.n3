@@ -1,0 +1,33 @@
+# $This file is distributed under the terms of the license in LICENSE$
+#
+# Year range filter for the search page (PTCRIS).
+#   /search?querytext=*&filter_range_year_range=2020-01-01T00:00:00Z 2025-12-31T23:59:59Z
+#   (two ISO instants separated by a space; plain years like "2020 2025" make the search page fail,
+#    because Vitro's SearchFilter parses the values with Instant.parse)
+#
+# Uses the dates_drsim index field (filled by vitrodocumentModifier_dates in
+# searchFieldsConfigurationVivo.n3). This file is in "everytime" so it is reloaded on every
+# start; the stock range filter lives in a "firsttime" file that only loads on a fresh install.
+# After changing this file: restart Tomcat, then Site Admin -> Rebuild search index (only needed
+# if the index fields changed, not for this filter alone).
+
+@prefix :       <https://vivoweb.org/ontology/vitro-search-individual/> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix vitro-search: <https://vivoweb.org/ontology/vitro-search#> .
+
+:field_year_range  a        vitro-search:SearchField ;
+        rdfs:label          "Year range"@en-US ;
+        vitro-search:indexField "dates_drsim" .
+
+# typed as both RangeFilter and Filter so it is found without relying on subclass inference
+:range_filter_year_range  a  vitro-search:RangeFilter , vitro-search:Filter ;
+        rdfs:label          "Year"@en-US ;
+        vitro-search:id           "year_range" ;
+        vitro-search:filterField  :field_year_range ;
+        vitro-search:from         "1900" ;
+        vitro-search:to           "2030" ;
+        vitro-search:public       true .
+
+# show it with the other filters in the sidebar
+:filter_group_search_filters  vitro-search:contains  :range_filter_year_range .

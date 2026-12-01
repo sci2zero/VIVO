@@ -1,0 +1,342 @@
+# $This file is distributed under the terms of the license in LICENSE$
+
+#
+# Short View configuration (VIVO override of the empty Vitro file)
+#
+#  - people:   :personSearchView   -> view-search-person.ftl   (positions, biography, group markers)
+#  - projects: :projectSearchView  -> view-search-project.ftl  (dates, authors, description, group markers)
+#  - others:   :groupedSearchView  -> view-search-grouped.ftl  (publications, presentations)
+#
+# Both print a hidden "group-key" marker with the institution / domain / year of the result.
+# The ptcris theme script (js/search-grouping.js) uses it to show a heading when the value
+# changes in a list sorted with  sort=group_org | group_domain | group_year.
+# The marker queries are copies of the index queries in
+# rdf/display/everytime/searchGroupingPortugal.n3  (?uri is ?individualUri here) - keep them in sync.
+#
+# How this file works:
+# https://wiki.lyrasis.org/display/VIVODOC112x/Creating+short+views+of+individuals
+#
+
+@prefix display: <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix core: <http://vivoweb.org/ontology/core#> .
+@prefix : <http://vivo.mannlib.cornell.edu/ontologies/shortview/portugal#> .
+
+# ---- people (Person and all VIVO person subclasses)
+<http://xmlns.com/foaf/0.1/Person> display:hasCustomView :personSearchView .
+<http://vivoweb.org/ontology/core#EmeritusFaculty> display:hasCustomView :personSearchView .
+<http://vivoweb.org/ontology/core#EmeritusLibrarian> display:hasCustomView :personSearchView .
+<http://vivoweb.org/ontology/core#EmeritusProfessor> display:hasCustomView :personSearchView .
+<http://vivoweb.org/ontology/core#FacultyMember> display:hasCustomView :personSearchView .
+<http://vivoweb.org/ontology/core#Librarian> display:hasCustomView :personSearchView .
+<http://vivoweb.org/ontology/core#NonAcademic> display:hasCustomView :personSearchView .
+<http://vivoweb.org/ontology/core#NonFacultyAcademic> display:hasCustomView :personSearchView .
+<http://vivoweb.org/ontology/core#Student> display:hasCustomView :personSearchView .
+<http://vivoweb.org/ontology/core#Postdoc> display:hasCustomView :personSearchView .
+<http://vivoweb.org/ontology/core#GraduateStudent> display:hasCustomView :personSearchView .
+<http://vivoweb.org/ontology/core#UndergraduateStudent> display:hasCustomView :personSearchView .
+
+# ---- publications (bibo:Document and subclasses), presentations, projects
+<http://purl.org/ontology/bibo/Document> display:hasCustomView :groupedSearchView .
+<http://purl.obolibrary.org/obo/OBI_0000272> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/Article> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/AudioDocument> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/AudioVisualDocument> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/Book> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/CollectedDocument> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/DocumentPart> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/Image> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/LegalDocument> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/Manual> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/Manuscript> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/Note> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/Patent> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/PersonalCommunicationDocument> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/ReferenceSource> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/Report> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/Slideshow> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/Standard> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/Thesis> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/Webpage> display:hasCustomView :groupedSearchView .
+<http://purl.org/spar/fabio/ClinicalGuideline> display:hasCustomView :groupedSearchView .
+<http://purl.org/spar/fabio/Comment> display:hasCustomView :groupedSearchView .
+<http://purl.org/spar/fabio/Erratum> display:hasCustomView :groupedSearchView .
+<http://vivoweb.org/ontology/core#Abstract> display:hasCustomView :groupedSearchView .
+<http://vivoweb.org/ontology/core#CaseStudy> display:hasCustomView :groupedSearchView .
+<http://vivoweb.org/ontology/core#Catalog> display:hasCustomView :groupedSearchView .
+<http://vivoweb.org/ontology/core#ConferencePoster> display:hasCustomView :groupedSearchView .
+<http://vivoweb.org/ontology/core#Dataset> display:hasCustomView :groupedSearchView .
+<http://vivoweb.org/ontology/core#NewsRelease> display:hasCustomView :groupedSearchView .
+<http://vivoweb.org/ontology/core#ResearchProposal> display:hasCustomView :groupedSearchView .
+<http://vivoweb.org/ontology/core#Score> display:hasCustomView :groupedSearchView .
+<http://vivoweb.org/ontology/core#Screenplay> display:hasCustomView :groupedSearchView .
+<http://vivoweb.org/ontology/core#Speech> display:hasCustomView :groupedSearchView .
+<http://vivoweb.org/ontology/core#Translation> display:hasCustomView :groupedSearchView .
+<http://vivoweb.org/ontology/core#WorkingPaper> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/AcademicArticle> display:hasCustomView :groupedSearchView .
+<http://vivoweb.org/ontology/core#BlogPosting> display:hasCustomView :groupedSearchView .
+<http://vivoweb.org/ontology/core#ConferencePaper> display:hasCustomView :groupedSearchView .
+<http://vivoweb.org/ontology/core#EditorialArticle> display:hasCustomView :groupedSearchView .
+<http://vivoweb.org/ontology/core#Review> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/Film> display:hasCustomView :groupedSearchView .
+<http://vivoweb.org/ontology/core#Video> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/Proceedings> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/EditedBook> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/Issue> display:hasCustomView :groupedSearchView .
+<http://vivoweb.org/ontology/core#Database> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/BookSection> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/Excerpt> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/Slide> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/Map> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/LegalCaseDocument> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/Legislation> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/Letter> display:hasCustomView :groupedSearchView .
+<http://purl.obolibrary.org/obo/IAO_0000013> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/Chapter> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/Quote> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/Brief> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/LegalDecision> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/Bill> display:hasCustomView :groupedSearchView .
+<http://purl.org/ontology/bibo/Statute> display:hasCustomView :groupedSearchView .
+<http://vivoweb.org/ontology/core#Presentation> display:hasCustomView :groupedSearchView .
+<http://vivoweb.org/ontology/core#InvitedTalk> display:hasCustomView :groupedSearchView .
+<http://vivoweb.org/ontology/core#Project> display:hasCustomView :projectSearchView .
+<http://purl.obolibrary.org/obo/ERO_0000014> display:hasCustomView :projectSearchView .
+<http://purl.obolibrary.org/obo/ERO_0000015> display:hasCustomView :projectSearchView .
+
+:personSearchView
+    a display:customViewForIndividual ;
+    display:appliesToContext "SEARCH" ;
+    display:hasTemplate "view-search-person.ftl" ;
+    display:hasDataGetter :personPositionsDataGetter ,
+                          :personOverviewDataGetter ,
+                          :groupOrgDataGetter ,
+                          :groupDomainDataGetter ,
+                          :groupYearDataGetter .
+
+:groupedSearchView
+    a display:customViewForIndividual ;
+    display:appliesToContext "SEARCH" ;
+    display:hasTemplate "view-search-grouped.ftl" ;
+    display:hasDataGetter :groupOrgDataGetter ,
+                          :groupDomainDataGetter ,
+                          :groupYearDataGetter .
+
+:projectSearchView
+    a display:customViewForIndividual ;
+    display:appliesToContext "SEARCH" ;
+    display:hasTemplate "view-search-project.ftl" ;
+    display:hasDataGetter :projectStartDataGetter ,
+                          :projectEndDataGetter ,
+                          :projectAuthorsDataGetter ,
+                          :projectDescriptionDataGetter ,
+                          :groupOrgDataGetter ,
+                          :groupDomainDataGetter ,
+                          :groupYearDataGetter .
+
+# ---- project card data
+:projectStartDataGetter
+    a <java:edu.cornell.mannlib.vitro.webapp.utils.dataGetter.SparqlQueryDataGetter> ;
+    display:saveToVar "projectStart" ;
+    display:query """
+        PREFIX vivo: <http://vivoweb.org/ontology/core#>
+        SELECT ?startDate
+        WHERE {
+            ?individualUri vivo:dateTimeInterval ?interval .
+            ?interval vivo:start ?start .
+            ?start vivo:dateTime ?startDate .
+        }
+        LIMIT 1
+""" .
+
+:projectEndDataGetter
+    a <java:edu.cornell.mannlib.vitro.webapp.utils.dataGetter.SparqlQueryDataGetter> ;
+    display:saveToVar "projectEnd" ;
+    display:query """
+        PREFIX vivo: <http://vivoweb.org/ontology/core#>
+        SELECT ?endDate
+        WHERE {
+            ?individualUri vivo:dateTimeInterval ?interval .
+            ?interval vivo:end ?end .
+            ?end vivo:dateTime ?endDate .
+        }
+        LIMIT 1
+""" .
+
+# people related to the project (relationship such as PI / Co-PI, or a role realized in it)
+:projectAuthorsDataGetter
+    a <java:edu.cornell.mannlib.vitro.webapp.utils.dataGetter.SparqlQueryDataGetter> ;
+    display:saveToVar "projectAuthors" ;
+    display:query """
+        PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        PREFIX vivo: <http://vivoweb.org/ontology/core#>
+        PREFIX obo:  <http://purl.obolibrary.org/obo/>
+        # one row per person; label in English, else without language tag, else any
+        SELECT ?person (MIN(?label) AS ?personLabel)
+        WHERE {
+            {
+              ?individualUri vivo:relatedBy ?rel .
+              ?rel vivo:relates ?person .
+            } UNION {
+              ?person obo:RO_0000053 ?role .
+              ?role obo:BFO_0000054 ?individualUri .
+            }
+            ?person a foaf:Person .
+            ?person rdfs:label ?labelAny .
+            OPTIONAL { ?person rdfs:label ?labelEn . FILTER (langMatches(lang(?labelEn), "en")) }
+            OPTIONAL { ?person rdfs:label ?labelNoLang . FILTER (lang(?labelNoLang) = "") }
+            BIND (COALESCE(?labelEn, ?labelNoLang, ?labelAny) AS ?label)
+        }
+        GROUP BY ?person
+        ORDER BY ?personLabel
+        LIMIT 6
+""" .
+
+:projectDescriptionDataGetter
+    a <java:edu.cornell.mannlib.vitro.webapp.utils.dataGetter.SparqlQueryDataGetter> ;
+    display:saveToVar "projectDescription" ;
+    display:query """
+        PREFIX vivo: <http://vivoweb.org/ontology/core#>
+        PREFIX bibo: <http://purl.org/ontology/bibo/>
+        SELECT ?description
+        WHERE {
+            { ?individualUri vivo:description ?description }
+            UNION { ?individualUri vivo:overview ?description }
+            UNION { ?individualUri bibo:abstract ?description }
+            # English first, then without language tag, then any
+            BIND (IF(langMatches(lang(?description), "en"), 0, IF(lang(?description) = "", 1, 2)) AS ?langRank)
+        }
+        ORDER BY ?langRank
+        LIMIT 1
+""" .
+
+# ---- group markers (same logic as the index fields)
+:groupOrgDataGetter
+    a <java:edu.cornell.mannlib.vitro.webapp.utils.dataGetter.SparqlQueryDataGetter> ;
+    display:saveToVar "groupOrg" ;
+    display:query """
+        PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        PREFIX vivo: <http://vivoweb.org/ontology/core#>
+        PREFIX obo:  <http://purl.obolibrary.org/obo/>
+        SELECT ?groupOrg
+        WHERE {
+            {
+              # a person: the institution of his/her position
+              ?individualUri vivo:relatedBy ?position .
+              ?position a vivo:Position .
+              ?position vivo:relates ?org .
+            } UNION {
+              # a publication / presentation: the institution of a person related to it (authorship)
+              ?individualUri vivo:relatedBy ?relation .
+              ?relation vivo:relates ?person .
+              ?person a foaf:Person .
+              ?person vivo:relatedBy ?position .
+              ?position a vivo:Position .
+              ?position vivo:relates ?org .
+            } UNION {
+              # a person with a role realized in the item (e.g. presenter)
+              ?person obo:RO_0000053 ?role .
+              ?role obo:BFO_0000054 ?individualUri .
+              ?person a foaf:Person .
+              ?person vivo:relatedBy ?position .
+              ?position a vivo:Position .
+              ?position vivo:relates ?org .
+            } UNION {
+              # an item (e.g. a project) related directly to an organization
+              ?individualUri vivo:relatedBy ?relation .
+              ?relation vivo:relates ?org .
+            }
+            ?org a foaf:Organization .
+            FILTER (?org != ?individualUri)
+            ?org rdfs:label ?groupOrg .
+        }
+        ORDER BY ?groupOrg
+        LIMIT 1
+""" .
+
+:groupDomainDataGetter
+    a <java:edu.cornell.mannlib.vitro.webapp.utils.dataGetter.SparqlQueryDataGetter> ;
+    display:saveToVar "groupDomain" ;
+    display:query """
+        # PROVISIONAL: until the Portuguese scientific domain model exists, the domain is the
+        # label of the first subject-area concept. Replace this query when the model is defined.
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        PREFIX vivo: <http://vivoweb.org/ontology/core#>
+        SELECT ?groupDomain
+        WHERE {
+            ?individualUri vivo:hasSubjectArea ?concept .
+            ?concept rdfs:label ?groupDomain .
+        }
+        ORDER BY ?groupDomain
+        LIMIT 1
+""" .
+
+:groupYearDataGetter
+    a <java:edu.cornell.mannlib.vitro.webapp.utils.dataGetter.SparqlQueryDataGetter> ;
+    display:saveToVar "groupYear" ;
+    display:query """
+        PREFIX vivo: <http://vivoweb.org/ontology/core#>
+        SELECT ?groupYear
+        WHERE {
+            {
+              ?individualUri vivo:dateTimeValue ?value .
+              ?value vivo:dateTime ?date .
+            } UNION {
+              ?individualUri vivo:dateTimeInterval ?interval .
+              ?interval vivo:start ?start .
+              ?start vivo:dateTime ?date .
+            }
+            BIND( SUBSTR(STR(?date), 1, 4) AS ?groupYear )
+        }
+        ORDER BY DESC(?groupYear)
+        LIMIT 1
+""" .
+
+# ---- person card data
+:personPositionsDataGetter
+    a <java:edu.cornell.mannlib.vitro.webapp.utils.dataGetter.SparqlQueryDataGetter> ;
+    display:saveToVar "positions" ;
+    display:query """
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        PREFIX core: <http://vivoweb.org/ontology/core#>
+        # one row per position; labels in English, else without language tag, else any
+        # (otherwise a position labelled in several languages is listed once per language)
+        SELECT ?position (MIN(?title) AS ?positionTitle) (MIN(?orgTitle) AS ?orgLabel)
+        WHERE {
+            ?individualUri core:relatedBy ?position .
+            ?position a core:Position .
+            OPTIONAL { ?position rdfs:label ?titleEn . FILTER (langMatches(lang(?titleEn), "en")) }
+            OPTIONAL { ?position rdfs:label ?titleNoLang . FILTER (lang(?titleNoLang) = "") }
+            OPTIONAL { ?position rdfs:label ?titleAny }
+            BIND (COALESCE(?titleEn, ?titleNoLang, ?titleAny) AS ?title)
+            OPTIONAL {
+                ?position core:relates ?org .
+                FILTER (?org != ?individualUri)
+                OPTIONAL { ?org rdfs:label ?orgEn . FILTER (langMatches(lang(?orgEn), "en")) }
+                OPTIONAL { ?org rdfs:label ?orgNoLang . FILTER (lang(?orgNoLang) = "") }
+                OPTIONAL { ?org rdfs:label ?orgAny }
+                BIND (COALESCE(?orgEn, ?orgNoLang, ?orgAny) AS ?orgTitle)
+            }
+        }
+        GROUP BY ?position
+        ORDER BY ?positionTitle
+        LIMIT 5
+    """ .
+
+# Biography = core:overview
+:personOverviewDataGetter
+    a <java:edu.cornell.mannlib.vitro.webapp.utils.dataGetter.SparqlQueryDataGetter> ;
+    display:saveToVar "overview" ;
+    display:query """
+        PREFIX core: <http://vivoweb.org/ontology/core#>
+        SELECT ?overview
+        WHERE {
+            ?individualUri core:overview ?overview .
+            # English first, then without language tag, then any
+            BIND (IF(langMatches(lang(?overview), "en"), 0, IF(lang(?overview) = "", 1, 2)) AS ?langRank)
+        }
+        ORDER BY ?langRank
+        LIMIT 1
+    """ .

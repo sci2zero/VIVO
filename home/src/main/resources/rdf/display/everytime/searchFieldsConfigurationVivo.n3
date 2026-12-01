@@ -111,12 +111,14 @@
     :hasTargetField "dates_drsim" ;
     :hasSelectQuery """
 	PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+	# full timestamps are cut to "yyyy-MM-ddTHH:mm:ss" + "Z", so values with a "Z", milliseconds or an
+	# offset (e.g. "2015-04-01T12:00:00Z" from TeslaRIS) are indexed too (an offset is treated as UTC)
 	SELECT ?result
 	WHERE
 	{
 		{
 		  ?uri <http://vivoweb.org/ontology/core#dateTimeInterval> ?interval .
-		  ?interval <http://vivoweb.org/ontology/core#end> ?start .
+		  ?interval <http://vivoweb.org/ontology/core#start> ?start .
 		  ?start <http://vivoweb.org/ontology/core#dateTime> ?startTime .
 		  ?interval <http://vivoweb.org/ontology/core#end> ?end .
 		  ?end <http://vivoweb.org/ontology/core#dateTime> ?endTime .
@@ -125,7 +127,7 @@
                       IF(strlen(str(?startTime)) = 4, concat(str(?startTime),"-01-01T00:00:00Z"), 1/0),
                       IF(strlen(str(?startTime)) = 7, concat(str(?startTime),"-01T00:00:00Z"), 1/0),
                       IF(strlen(str(?startTime)) = 10, concat(str(?startTime),"T00:00:00Z"), 1/0),
-                      IF(strlen(str(?startTime)) = 19, concat(str(?startTime),"Z"), 1/0)
+                      IF(strlen(str(?startTime)) >= 19, concat(substr(str(?startTime), 1, 19),"Z"), 1/0)
                     ) AS ?cleanStartDateValue
                   )
                   BIND (
@@ -133,7 +135,7 @@
                       IF(strlen(str(?endTime)) = 4, concat(str(?endTime),"-01-01T00:00:00Z"), 1/0),
                       IF(strlen(str(?endTime)) = 7, concat(str(?endTime),"-01T00:00:00Z"), 1/0),
                       IF(strlen(str(?endTime)) = 10, concat(str(?endTime),"T00:00:00Z"), 1/0),
-                      IF(strlen(str(?endTime)) = 19, concat(str(?endTime),"Z"), 1/0)
+                      IF(strlen(str(?endTime)) >= 19, concat(substr(str(?endTime), 1, 19),"Z"), 1/0)
                     ) AS ?cleanEndDateValue
                   )
 
@@ -147,7 +149,7 @@
                       IF(strlen(str(?rawStringDateValue)) = 4, concat(str(?rawStringDateValue),"-01-01T00:00:00Z"), 1/0),
                       IF(strlen(str(?rawStringDateValue)) = 7, concat(str(?rawStringDateValue),"-01T00:00:00Z"), 1/0),
                       IF(strlen(str(?rawStringDateValue)) = 10, concat(str(?rawStringDateValue),"T00:00:00Z"), 1/0),
-                      IF(strlen(str(?rawStringDateValue)) = 19, concat(str(?rawStringDateValue),"Z"), 1/0)
+                      IF(strlen(str(?rawStringDateValue)) >= 19, concat(substr(str(?rawStringDateValue), 1, 19),"Z"), 1/0)
                     ) AS ?cleanDateValue
                   )
                   BIND( CONCAT("[", STR(?cleanDateValue)," TO ", STR(?cleanDateValue),"]") as ?result )

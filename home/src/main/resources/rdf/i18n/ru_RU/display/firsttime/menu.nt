@@ -14,3 +14,11 @@
 <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#CapabilityMap> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#title> "Карта возможностей"@ru-RU .
 
 <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#capabilityMapDataGetter> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#htmlValue> "Карта возможностей"@ru-RU .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#ProjectsMenuItem> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#linkText> "Projects"@ru-RU .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#Projects> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#title> "Projects"@ru-RU .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#FundingCallsMenuItem> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#linkText> "Funding Calls"@ru-RU .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#FundingCalls> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#title> "Funding Calls"@ru-RU .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#ResearchOutputsMenuItem> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#linkText> "Research Outputs"@ru-RU .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#ResearchOutputs> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#title> "Research Outputs"@ru-RU .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#ActivitiesMenuItem> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#linkText> "Activities"@ru-RU .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#Activities> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#title> "Activities"@ru-RU .

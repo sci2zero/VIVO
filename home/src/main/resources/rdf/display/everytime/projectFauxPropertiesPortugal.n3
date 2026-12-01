@@ -1,0 +1,83 @@
+# $This file is distributed under the terms of the license in LICENSE$
+#
+# Faux properties that make subject area, research area and funding available on Project pages
+# (PTCRIS).
+#
+# Why these are needed: core:hasSubjectArea, core:hasResearchArea and core:hasFundingVehicle
+# declare no rdfs:domain (and neither does their parent core:hasAssociatedConcept), so Vitro
+# never offers them on any individual by class matching - see
+# PropertyDaoJena.getPropertiesWithAppropriateDomainFor(). VIVO exposes such properties per
+# class with faux properties: a ConfigContext carrying configContextFor + qualifiedByDomain +
+# qualifiedBy. VIVO ships one for Grant (local:grantSubjectAreaContext in
+# display/firsttime/PropertyConfig.n3) but none for Project.
+#
+# PropertyConfig.n3 lives in "firsttime", which only loads on a fresh install, so these are
+# declared here in "everytime" instead: the display model is reloaded on every start, and
+# FauxPropertyDaoJena stores faux properties in that same display model.
+#
+# After changing this file: rebuild/redeploy, then restart Tomcat. No search reindex needed.
+
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix :       <http://vitro.mannlib.cornell.edu/ns/vitro/ApplicationConfiguration#> .
+@prefix vitro:  <http://vitro.mannlib.cornell.edu/ns/vitro/0.7#> .
+@prefix role:   <http://vitro.mannlib.cornell.edu/ns/vitro/role#> .
+@prefix local:  <http://vitro.mannlib.cornell.edu/ns/vitro/siteConfig/> .
+@prefix vivo:   <http://vivoweb.org/ontology/core#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+
+# ---------------------------------------------------------------- scientific domain
+
+local:projectSubjectAreaContext a :ConfigContext ;
+    :hasConfiguration  local:projectSubjectAreaConfig ;
+    :configContextFor  vivo:hasSubjectArea ;
+    :qualifiedByDomain vivo:Project ;
+    :qualifiedBy       skos:Concept .
+
+local:projectSubjectAreaConfig a :ObjectPropertyDisplayConfig ;
+    :listViewConfigFile "listViewConfig-fauxPropertyDefault.xml"^^xsd:string ;
+    rdfs:label          "projectSubjectArea"@en-US ;
+    :displayName        "scientific domain" ;
+    vitro:displayRankAnnot 10 ;
+    vitro:hiddenFromDisplayBelowRoleLevelAnnot      role:public ;
+    vitro:prohibitedFromUpdateBelowRoleLevelAnnot   role:public ;
+    vitro:customEntryFormAnnot "edu.cornell.mannlib.vitro.webapp.edit.n3editing.configuration.generators.AddAssociatedConceptGenerator"^^xsd:string ;
+    :propertyGroup <http://vivoweb.org/ontology#vitroPropertyGroupoverview> .
+
+# ---------------------------------------------------------------- research topic
+
+local:projectResearchAreaContext a :ConfigContext ;
+    :hasConfiguration  local:projectResearchAreaConfig ;
+    :configContextFor  vivo:hasResearchArea ;
+    :qualifiedByDomain vivo:Project ;
+    :qualifiedBy       skos:Concept .
+
+local:projectResearchAreaConfig a :ObjectPropertyDisplayConfig ;
+    :listViewConfigFile "listViewConfig-fauxPropertyDefault.xml"^^xsd:string ;
+    rdfs:label          "projectResearchArea"@en-US ;
+    :displayName        "research topic" ;
+    vitro:displayRankAnnot 15 ;
+    vitro:hiddenFromDisplayBelowRoleLevelAnnot      role:public ;
+    vitro:prohibitedFromUpdateBelowRoleLevelAnnot   role:public ;
+    vitro:customEntryFormAnnot "edu.cornell.mannlib.vitro.webapp.edit.n3editing.configuration.generators.AddAssociatedConceptGenerator"^^xsd:string ;
+    :propertyGroup <http://vivoweb.org/ontology#vitroPropertyGroupoverview> .
+
+# ---------------------------------------------------------------- funding
+
+local:projectFundingVehicleContext a :ConfigContext ;
+    :hasConfiguration  local:projectFundingVehicleConfig ;
+    :configContextFor  vivo:hasFundingVehicle ;
+    :qualifiedByDomain vivo:Project ;
+    :qualifiedBy       vivo:Grant .
+
+local:projectFundingVehicleConfig a :ObjectPropertyDisplayConfig ;
+    :listViewConfigFile "listViewConfig-fauxPropertyDefault.xml"^^xsd:string ;
+    rdfs:label          "projectFundingVehicle"@en-US ;
+    :displayName        "received funding by" ;
+    vitro:displayRankAnnot 20 ;
+    vitro:hiddenFromDisplayBelowRoleLevelAnnot      role:public ;
+    vitro:prohibitedFromUpdateBelowRoleLevelAnnot   role:public ;
+    vitro:selectFromExistingAnnot   "true"^^xsd:boolean ;
+    vitro:offerCreateNewOptionAnnot "true"^^xsd:boolean ;
+    :propertyGroup <http://vivoweb.org/ontology#vitroPropertyGroupoverview> .

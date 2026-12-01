@@ -1,0 +1,25 @@
+# $This file is distributed under the terms of the license in LICENSE$
+#
+# Profile page templates of the PTCRIS theme (themes/ptcris/templates).
+#   foaf:Person       -> individual--foaf-person.ftl       (already set in tbox/firsttime/vitroAnnotations.n3)
+#   bibo:Document     -> individual--bibo-document.ftl     (research outputs)
+#   vivo:Project      -> individual--vivo-project.ftl      (projects)
+#   vivo:Presentation -> individual--vivo-presentation.ftl (activities)
+# Subclasses without their own template (e.g. bibo:AcademicArticle, vivo:InvitedTalk) use the
+# template of the class above them.
+#
+# This file is in "everytime" so it is reloaded on every start.
+
+@prefix bibo:   <http://purl.org/ontology/bibo/> .
+@prefix vivo:   <http://vivoweb.org/ontology/core#> .
+@prefix vitro:  <http://vitro.mannlib.cornell.edu/ns/vitro/0.7#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+bibo:Document
+      vitro:customDisplayViewAnnot "individual--bibo-document.ftl"^^xsd:string .
+
+vivo:Project
+      vitro:customDisplayViewAnnot "individual--vivo-project.ftl"^^xsd:string .
+
+vivo:Presentation
+      vitro:customDisplayViewAnnot "individual--vivo-presentation.ftl"^^xsd:string .

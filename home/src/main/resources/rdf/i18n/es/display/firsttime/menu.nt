@@ -22,3 +22,11 @@
 <java:edu.cornell.mannlib.vitro.webapp.utils.dataGetter.IndividualsForClassesDataGetter> <http://www.w3.org/2000/01/rdf-schema#label> "Página grupo de clase - clases seleccionadas"@es .
 
 <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#capabilityMapDataGetter> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#htmlValue> "Mapa de capacidades"@es .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#ProjectsMenuItem> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#linkText> "Projects"@es .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#Projects> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#title> "Projects"@es .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#FundingCallsMenuItem> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#linkText> "Funding Calls"@es .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#FundingCalls> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#title> "Funding Calls"@es .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#ResearchOutputsMenuItem> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#linkText> "Research Outputs"@es .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#ResearchOutputs> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#title> "Research Outputs"@es .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#ActivitiesMenuItem> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#linkText> "Activities"@es .
+<http://vitro.mannlib.cornell.edu/ontologies/display/1.1#Activities> <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#title> "Activities"@es .

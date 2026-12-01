@@ -16,7 +16,7 @@
 <#-- Works in conjunction with the homePageUtils.js file, which contains the ajax call. -->
 <#macro facultyMbrHtml>
     <section id="home-faculty-mbrs" class="home-sections"  >
-        <h4>${i18n().faculty_capitalized}</h4>
+        <h4>${i18n().people_capitalized}</h4>
         <div id="tempSpacing">
             <span>${i18n().loading_faculty}&nbsp;&nbsp;&nbsp;
                 <img  src="${urls.images}/indicatorWhite.gif">
@@ -36,7 +36,7 @@
     <#list classGroups as group>
         <#if (group.individualCount > 0) && group.uri?contains("people") >
             <#list group.classes as class>
-                <#if (class.uri?contains("FacultyMember")) >
+                <#if (class.uri?contains("Person")) >
                     <#assign foundClassGroup = true />
                     <#if (class.individualCount > 0) >
                         <script>var facultyMemberCount = ${class.individualCount?string?replace("[^\\d]", "", "r")};</script>
@@ -113,6 +113,63 @@
 
 </#macro>
 
+<#-- PTCRIS "stats" section: one box per portal page (Projects, Funding Calls, People, Research Outputs,
+     Activities) instead of one per class group. Counts match what each portal page's "browse" search lists. -->
+<#macro portalStats classGroups>
+    <#assign portalStatItems = [
+        { "label": "Projects",         "url": "/projects",         "count": classCount(classGroups, "http://vivoweb.org/ontology/core#Project") },
+        { "label": "Funding Calls",    "url": "/funding-calls",    "count": 0 },
+        { "label": "People",           "url": "/people",           "count": classGroupCount(classGroups, "http://vivoweb.org/ontology#vitroClassGrouppeople") },
+        { "label": "Research Outputs", "url": "/research-outputs", "count": classGroupCount(classGroups, "http://vivoweb.org/ontology#vitroClassGrouppublications") },
+        { "label": "Activities",       "url": "/activities",       "count": classCount(classGroups, "http://vivoweb.org/ontology/core#Presentation") }
+    ] >
+    <section id="home-stats" class="home-sections" >
+        <h4>${i18n().statistics}</h4>
+        <ul id="stats">
+            <#list portalStatItems as item>
+                <li>
+                    <a href="${urls.base}${item.url}">
+                        <p class="stats-count"><@statsCount item.count /></p>
+                        <p class="stats-type">${item.label}</p>
+                    </a>
+                </li>
+            </#list>
+        </ul>
+    </section>
+</#macro>
+
+<#-- same number format as allClassGroups: 950, 1.2k, 15k -->
+<#macro statsCount count>
+    <#if (count > 10000) >
+        ${(count/1000)?round}<span>${i18n().thousands_short}</span>
+    <#elseif (count > 1000)>
+        ${(count/1000)?string("0.#")}<span>${i18n().thousands_short}</span>
+    <#else>
+        ${count}<span>&nbsp;</span>
+    </#if>
+</#macro>
+
+<#function classGroupCount classGroups groupUri>
+    <#list classGroups as group>
+        <#if group.uri == groupUri>
+            <#return group.individualCount>
+        </#if>
+    </#list>
+    <#return 0>
+</#function>
+
+<#-- a class can be listed in more than one class group; it has the same count in each, so the first one wins -->
+<#function classCount classGroups classUri>
+    <#list classGroups as group>
+        <#list group.classes as class>
+            <#if class.uri == classUri>
+                <#return class.individualCount>
+            </#if>
+        </#list>
+    </#list>
+    <#return 0>
+</#function>
+
 <#-- Renders the html for the research section on the home page. -->
 <#-- Works in conjunction with the homePageUtils.js file -->
 <#macro researchClasses classGroups=vClassGroups>
@@ -141,6 +198,7 @@
 </#function>
 
 <#macro printResearchTable classGroups>
+<#assign researchGroupUri = "http://vivoweb.org/ontology#vitroClassGrouppublications" />
      <table>
 	  <tr>
 	    <th>${i18n().type_capitalized}</th>
@@ -148,11 +206,12 @@
 	  </tr>
 	  <#list classGroups as group>
             <#if (group.individualCount > 0) && group.uri?contains("publications") >
+                <#assign researchGroupUri = group.uri />
                 <#list group.classes as class>
                     <#if (class.individualCount > 0) && (class.uri?contains("AcademicArticle") || class.uri?contains("Book") || class.uri?contains("Chapter") ||class.uri?contains("ConferencePaper") || class.uri?contains("Grant") || class.uri?contains("Report")) >
                         <tr>
                             <td>
-                            	<a href='${urls.base}/individuallist?vclassId=${class.uri?replace("#","%23")!}'>${class.name}</a>
+                            	<a href='${urls.base}/search?querytext=&filters_type=${("type:" + class.uri)?url}&filters_category='>${class.name}</a>
                             </td>
                             <td>
 	  							<span>${class.individualCount!}</span>
@@ -164,7 +223,7 @@
         </#list>
 	</table>
 	<ul>
-		<li><a href="${urls.base}/research" alt="${i18n().view_all_research}">${i18n().view_all}</a></li>
+		<li><a href="${urls.base}/search?querytext=&filters_category=${('category:' + researchGroupUri)?url}&filters_type=" alt="${i18n().view_all_research}">${i18n().view_all}</a></li>
 	</ul>
 </#macro>
 
@@ -173,7 +232,7 @@
 <#-- Works in conjunction with the homePageUtils.js file -->
 <#macro academicDeptsHtml>
     <section id="home-academic-depts" class="home-sections">
-        <h4>${i18n().departments}</h4>
+        <h4>${i18n().organizations_capitalized}</h4>
         <div id="academic-depts">
         </div>
     </section>
@@ -181,17 +240,20 @@
 
 <#-- builds the "academic departments" box on the home page -->
 <#macro listAcademicDepartments>
+<#-- urlsBase in its own block, so bad data in the list below cannot leave it undefined -->
+<script>
+var urlsBase = "${urls.base?js_string}";
+</script>
 <script>
 var academicDepartments = [
 <#if academicDeptDG?has_content>
     <#list academicDeptDG as resultRow>
         <#assign uri = resultRow["theURI"] />
         <#assign label = resultRow["name"] />
-        {"uri": "${uri?url}", "name": "${label}"}<#if (resultRow_has_next)>,</#if>
+        {"uri": "${uri?url}", "name": "${label?js_string}"}<#if (resultRow_has_next)>,</#if>
     </#list>
 </#if>
 ];
-var urlsBase = "${urls.base}";
 </script>
 </#macro>
 

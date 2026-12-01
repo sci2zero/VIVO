@@ -1,0 +1,149 @@
+# $This file is distributed under the terms of the license in LICENSE$
+#
+# Search "group by" support (PTCRIS):
+#   1. index fields with ONE value per individual (so Solr can sort on them)
+#        group_org_s     institution name
+#        group_domain_s  scientific domain  (PROVISIONAL: first VIVO subject-area concept label)
+#        group_year_s    year
+#   2. sort options  group_org / group_domain / group_year
+#      (used as  /search?...&sort=group_org  and shown in the "Sort by" dropdown)
+#
+# The ptcris theme then shows a heading in the results each time the value changes
+# (themes/ptcris/js/search-grouping.js).
+#
+# IMPORTANT: the queries below must stay in sync with the data getters in
+# WEB-INF/resources/shortview_config.n3 (they print the same value on each result card).
+# After changing this file: Site Admin -> Rebuild search index.
+
+@prefix :       <http://vitro.mannlib.cornell.edu/ns/vitro/ApplicationSetup#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix vitro-search: <https://vivoweb.org/ontology/vitro-search#> .
+@prefix search-ind:   <https://vivoweb.org/ontology/vitro-search-individual/> .
+@prefix grp:    <https://vivoweb.org/ontology/vitro-search-grouping/> .
+
+# ---------------------------------------------------------------- index fields
+
+:groupingModifier_org
+    a   <java:edu.cornell.mannlib.vitro.webapp.searchindex.documentBuilding.SelectQueryDocumentModifier> ,
+        <java:edu.cornell.mannlib.vitro.webapp.searchindex.documentBuilding.DocumentModifier> ;
+    rdfs:label "group by institution" ;
+    :hasTargetField "group_org_s" ;
+    :hasSelectQuery """
+        PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        PREFIX vivo: <http://vivoweb.org/ontology/core#>
+        PREFIX obo:  <http://purl.obolibrary.org/obo/>
+        SELECT ?groupOrg
+        WHERE {
+            {
+              # a person: the institution of his/her position
+              ?uri vivo:relatedBy ?position .
+              ?position a vivo:Position .
+              ?position vivo:relates ?org .
+            } UNION {
+              # a publication / presentation: the institution of a person related to it (authorship)
+              ?uri vivo:relatedBy ?relation .
+              ?relation vivo:relates ?person .
+              ?person a foaf:Person .
+              ?person vivo:relatedBy ?position .
+              ?position a vivo:Position .
+              ?position vivo:relates ?org .
+            } UNION {
+              # a person with a role realized in the item (e.g. presenter)
+              ?person obo:RO_0000053 ?role .
+              ?role obo:BFO_0000054 ?uri .
+              ?person a foaf:Person .
+              ?person vivo:relatedBy ?position .
+              ?position a vivo:Position .
+              ?position vivo:relates ?org .
+            } UNION {
+              # an item (e.g. a project) related directly to an organization
+              ?uri vivo:relatedBy ?relation .
+              ?relation vivo:relates ?org .
+            }
+            ?org a foaf:Organization .
+            FILTER (?org != ?uri)
+            ?org rdfs:label ?groupOrg .
+        }
+        ORDER BY ?groupOrg
+        LIMIT 1
+""" .
+
+:groupingModifier_domain
+    a   <java:edu.cornell.mannlib.vitro.webapp.searchindex.documentBuilding.SelectQueryDocumentModifier> ,
+        <java:edu.cornell.mannlib.vitro.webapp.searchindex.documentBuilding.DocumentModifier> ;
+    rdfs:label "group by scientific domain" ;
+    :hasTargetField "group_domain_s" ;
+    :hasSelectQuery """
+        # PROVISIONAL: until the Portuguese scientific domain model exists, the domain is the
+        # label of the first subject-area concept. Replace this query when the model is defined.
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        PREFIX vivo: <http://vivoweb.org/ontology/core#>
+        SELECT ?groupDomain
+        WHERE {
+            ?uri vivo:hasSubjectArea ?concept .
+            ?concept rdfs:label ?groupDomain .
+        }
+        ORDER BY ?groupDomain
+        LIMIT 1
+""" .
+
+:groupingModifier_year
+    a   <java:edu.cornell.mannlib.vitro.webapp.searchindex.documentBuilding.SelectQueryDocumentModifier> ,
+        <java:edu.cornell.mannlib.vitro.webapp.searchindex.documentBuilding.DocumentModifier> ;
+    rdfs:label "group by year" ;
+    :hasTargetField "group_year_s" ;
+    :hasSelectQuery """
+        PREFIX vivo: <http://vivoweb.org/ontology/core#>
+        SELECT ?groupYear
+        WHERE {
+            {
+              ?uri vivo:dateTimeValue ?value .
+              ?value vivo:dateTime ?date .
+            } UNION {
+              ?uri vivo:dateTimeInterval ?interval .
+              ?interval vivo:start ?start .
+              ?start vivo:dateTime ?date .
+            }
+            BIND( SUBSTR(STR(?date), 1, 4) AS ?groupYear )
+        }
+        ORDER BY DESC(?groupYear)
+        LIMIT 1
+""" .
+
+# ---------------------------------------------------------------- sort options
+
+grp:field_group_org     a vitro-search:SearchField ; vitro-search:indexField "group_org_s" .
+grp:field_group_domain  a vitro-search:SearchField ; vitro-search:indexField "group_domain_s" .
+grp:field_group_year    a vitro-search:SearchField ; vitro-search:indexField "group_year_s" .
+
+grp:sort_group_org
+    a vitro-search:Sort ;
+    rdfs:label "Institution" ;
+    vitro-search:id "group_org" ;
+    vitro-search:direction search-ind:ascending ;
+    vitro-search:sortField grp:field_group_org ;
+    vitro-search:hasFallback search-ind:sort_name_raw_asc ;
+    vitro-search:rank 70 ;
+    vitro-search:display true .
+
+grp:sort_group_domain
+    a vitro-search:Sort ;
+    rdfs:label "Scientific domain" ;
+    vitro-search:id "group_domain" ;
+    vitro-search:direction search-ind:ascending ;
+    vitro-search:sortField grp:field_group_domain ;
+    vitro-search:hasFallback search-ind:sort_name_raw_asc ;
+    vitro-search:rank 71 ;
+    vitro-search:display true .
+
+grp:sort_group_year
+    a vitro-search:Sort ;
+    rdfs:label "Year (newest first)" ;
+    vitro-search:id "group_year" ;
+    vitro-search:direction search-ind:descending ;
+    vitro-search:sortField grp:field_group_year ;
+    vitro-search:hasFallback search-ind:sort_name_raw_asc ;
+    vitro-search:rank 72 ;
+    vitro-search:display true .

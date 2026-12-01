@@ -135,6 +135,32 @@
                 ?role a core:PrincipalInvestigatorRole .</precise-subquery>
                 ?role core:hideFromDisplay ?hideThis .
             }
+            OPTIONAL {
+                <precise-subquery>?subject ?property ?role .
+                ?role a core:PrincipalInvestigatorRole .</precise-subquery>
+                ?role &lt;http://purl.obolibrary.org/obo/BFO_0000054&gt; ?activity .
+                ?activity a core:Project .
+                ?activity rdfs:label ?activityLabel .
+                LET (?activityName := REPLACE(STR(?activity),"^.*(#)(.*)$", "$2")) .
+            }
+            OPTIONAL {
+                <precise-subquery>?subject ?property ?role .
+                ?role a core:PrincipalInvestigatorRole .</precise-subquery>
+                ?role &lt;http://purl.obolibrary.org/obo/BFO_0000054&gt; ?activity .
+                ?activity a core:Project .
+                ?activity core:dateTimeInterval ?dateTimeIntervalGrant .
+                ?dateTimeIntervalGrant core:start ?dateTimeStartValueGrant .
+                ?dateTimeStartValueGrant core:dateTime ?dateTimeStartGrant .
+            }
+            OPTIONAL {
+                <precise-subquery>?subject ?property ?role .
+                ?role a core:PrincipalInvestigatorRole .</precise-subquery>
+                ?role &lt;http://purl.obolibrary.org/obo/BFO_0000054&gt; ?activity .
+                ?activity a core:Project .
+                ?activity core:dateTimeInterval ?dateTimeIntervalGrant .
+                ?dateTimeIntervalGrant core:end ?dateTimeEndValueGrant .
+                ?dateTimeEndValueGrant core:dateTime ?dateTimeEndGrant .
+            }
         } ORDER BY DESC(?dateTimeEndRole) DESC(?dateTimeStartRole) DESC(?dateTimeEndGrant) DESC(?dateTimeStartGrant) ?activityLabel ?activityName
     </query-select>
 
