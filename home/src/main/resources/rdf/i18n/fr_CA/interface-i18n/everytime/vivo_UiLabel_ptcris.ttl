@@ -1308,3 +1308,221 @@ uil-data:ptcris_researchers.VIVO.ptcris
         uil:hasKey      "ptcris_researchers" ;
         uil:hasPackage  "VIVO-languages" ;
         uil:hasTheme    "ptcris" .
+
+# Co-participant network: co-investigator visualization on project teams (vis/participant-network).
+
+uil-data:co_participant.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "coparticipant(e)"@fr-CA ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "co_participant" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:co_participants.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "coparticipant(e)s"@fr-CA ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "co_participants" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:co_participants_capitalized.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Coparticipant(e)s"@fr-CA ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "co_participants_capitalized" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:co_participant_s_capitalized.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Coparticipant(e)(s)"@fr-CA ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "co_participant_s_capitalized" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:co_participant_network.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "réseau des coparticipant(e)s"@fr-CA ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "co_participant_network" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:co_participant_network_capitalized.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Réseau des coparticipant(e)s"@fr-CA ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "co_participant_network_capitalized" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:unique_coparticipants.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "coparticipant(e)s dédoublonné(e)s"@fr-CA ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "unique_coparticipants" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:unique_coparticipants_per_year.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "coparticipant(e)s dédoublonné(e)s par année"@fr-CA ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "unique_coparticipants_per_year" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:participant_capitalized.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Participant(e)"@fr-CA ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "participant_capitalized" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:participant_name.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "nom du participant ou de la participante"@fr-CA ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "participant_name" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:this_participant.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "ce participant ou cette participante"@fr-CA ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "this_participant" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:project.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "projet"@fr-CA ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "project" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:projects.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "projets"@fr-CA ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "projects" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:projects_capitalized.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Projets"@fr-CA ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "projects_capitalized" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:project_s_capitalized.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Projet(s)"@fr-CA ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "project_s_capitalized" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:projects_with.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Projets avec"@fr-CA ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "projects_with" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:projects_per_year.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Projets par année"@fr-CA ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "projects_per_year" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:project_per_year.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Projets par année"@fr-CA ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "project_per_year" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:currently_no_projects_for.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Il n'y a actuellement aucun projet {0} pour"@fr-CA ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "currently_no_projects_for" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:incomplete_project_data_note1.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Remarque : ces informations reposent uniquement sur les projets chargés dans le système VIVO. Il peut s'agir d'un petit échantillon de l'ensemble des travaux de la personne."@fr-CA ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "incomplete_project_data_note1" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:incomplete_project_data_note2.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Allez à votre page de profil pour saisir plus de détails sur vos projets."@fr-CA ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "incomplete_project_data_note2" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:incomplete_project_data_note3.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Connectez-vous pour saisir plus de détails sur vos projets dans votre page de profil."@fr-CA ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "incomplete_project_data_note3" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:project_info_for_all_years.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Les informations des tableaux suivants portent sur toutes les années."@fr-CA ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "project_info_for_all_years" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:project_sparkline_note.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Les graphiques ci-dessus présentent les projets jusqu'à la dernière année civile complète. Les tableaux, eux, présentent les informations sur les projets pour toutes les années, selon les données chargées dans le système VIVO."@fr-CA ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "project_sparkline_note" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .

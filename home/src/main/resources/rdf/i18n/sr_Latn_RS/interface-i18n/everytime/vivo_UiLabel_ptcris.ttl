@@ -1306,3 +1306,230 @@ uil-data:ptcris_researchers.VIVO.ptcris
         uil:hasKey      "ptcris_researchers" ;
         uil:hasPackage  "VIVO-languages" ;
         uil:hasTheme    "ptcris" .
+
+uil-data:ptcris_overview.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Overview"@sr-Latn-RS ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "ptcris_overview" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+# Co-participant network: co-investigator visualization on project teams (vis/participant-network).
+
+uil-data:co_participant.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "saradnik"@sr-Latn-RS ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "co_participant" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:co_participants.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "saradnici"@sr-Latn-RS ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "co_participants" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:co_participants_capitalized.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Saradnici"@sr-Latn-RS ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "co_participants_capitalized" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:co_participant_s_capitalized.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Saradnik(ci)"@sr-Latn-RS ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "co_participant_s_capitalized" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:co_participant_network.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "mreža saradnika"@sr-Latn-RS ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "co_participant_network" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:co_participant_network_capitalized.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Mreža saradnika"@sr-Latn-RS ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "co_participant_network_capitalized" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:unique_coparticipants.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Jedinstveni saradnici"@sr-Latn-RS ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "unique_coparticipants" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:unique_coparticipants_per_year.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Jedinstveni saradnici po godini"@sr-Latn-RS ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "unique_coparticipants_per_year" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:participant_capitalized.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Učesnik"@sr-Latn-RS ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "participant_capitalized" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:participant_name.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "ime učesnika"@sr-Latn-RS ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "participant_name" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:this_participant.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "ovog učesnika"@sr-Latn-RS ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "this_participant" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:project.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "projekat"@sr-Latn-RS ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "project" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:projects.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "projekti"@sr-Latn-RS ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "projects" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:projects_capitalized.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Projekti"@sr-Latn-RS ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "projects_capitalized" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:project_s_capitalized.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Projekat(i)"@sr-Latn-RS ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "project_s_capitalized" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:projects_with.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Projekti sa"@sr-Latn-RS ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "projects_with" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:projects_per_year.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Projekti po godini"@sr-Latn-RS ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "projects_per_year" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:project_per_year.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Projekti po godini"@sr-Latn-RS ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "project_per_year" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:currently_no_projects_for.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Trenutno nema {0} projekata za"@sr-Latn-RS ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "currently_no_projects_for" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:incomplete_project_data_note1.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Napomena: Ove informacije se zasnivaju isključivo na projektima koji su učitani u VIVO sistem. To može biti samo mali deo ukupnog rada osobe."@sr-Latn-RS ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "incomplete_project_data_note1" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:incomplete_project_data_note2.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Idite na stranicu svog profila da biste uneli dodatne podatke o svojim projektima."@sr-Latn-RS ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "incomplete_project_data_note2" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:incomplete_project_data_note3.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Prijavite se da biste uneli dodatne podatke o svojim projektima na stranici profila."@sr-Latn-RS ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "incomplete_project_data_note3" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:project_info_for_all_years.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Informacije u sledećim tabelama odnose se na sve godine."@sr-Latn-RS ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "project_info_for_all_years" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .
+
+uil-data:project_sparkline_note.VIVO.ptcris
+        rdf:type         owl:NamedIndividual ;
+        rdf:type         uil:UILabel ;
+        rdfs:label       "Grafikoni iznad prikazuju projekte do poslednje pune kalendarske godine. Tabele, međutim, prikazuju podatke o projektima za sve godine, na osnovu podataka učitanih u VIVO sistem."@sr-Latn-RS ;
+        uil:hasApp      "VIVO" ;
+        uil:hasKey      "project_sparkline_note" ;
+        uil:hasPackage  "VIVO-languages" ;
+        uil:hasTheme    "ptcris" .

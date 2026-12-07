@@ -4,7 +4,8 @@
 # Short View configuration (VIVO override of the empty Vitro file)
 #
 #  - people:   :personSearchView   -> view-search-person.ftl   (positions, biography, group markers)
-#  - projects: :projectSearchView  -> view-search-project.ftl  (dates, authors, description, group markers)
+#  - projects: :projectSearchView  -> view-search-project.ftl  (dates, authors, description, group markers,
+#                                      incl. the funded institution for sort=group_funded_org)
 #  - others:   :groupedSearchView  -> view-search-grouped.ftl  (publications, presentations)
 #
 # Both print a hidden "group-key" marker with the institution / domain / year of the result.
@@ -130,6 +131,7 @@
                           :projectEndDataGetter ,
                           :projectAuthorsDataGetter ,
                           :projectDescriptionDataGetter ,
+                          :groupFundedOrgDataGetter ,
                           :groupOrgDataGetter ,
                           :groupDomainDataGetter ,
                           :groupYearDataGetter .
@@ -253,6 +255,29 @@
             ?org rdfs:label ?groupOrg .
         }
         ORDER BY ?groupOrg
+        LIMIT 1
+""" .
+
+# a project: the institution that received the funding (administers a grant funding the project)
+:groupFundedOrgDataGetter
+    a <java:edu.cornell.mannlib.vitro.webapp.utils.dataGetter.SparqlQueryDataGetter> ;
+    display:saveToVar "groupFundedOrg" ;
+    display:query """
+        PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        PREFIX vivo: <http://vivoweb.org/ontology/core#>
+        PREFIX obo:  <http://purl.obolibrary.org/obo/>
+        SELECT ?groupFundedOrg
+        WHERE {
+            ?individualUri vivo:hasFundingVehicle ?grant .
+            ?grant a vivo:Grant .
+            ?grant vivo:relates ?role .
+            ?role a vivo:AdministratorRole .
+            ?role obo:RO_0000052 ?org .
+            ?org a foaf:Organization .
+            ?org rdfs:label ?groupFundedOrg .
+        }
+        ORDER BY ?groupFundedOrg
         LIMIT 1
 """ .
 

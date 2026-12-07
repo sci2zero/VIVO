@@ -5,8 +5,14 @@
 #        group_org_s     institution name
 #        group_domain_s  scientific domain  (PROVISIONAL: first VIVO subject-area concept label)
 #        group_year_s    year
-#   2. sort options  group_org / group_domain / group_year
+#        group_funded_org_s  projects: the institution that received the funding (administers the grant)
+#   2. sort options  group_org / group_domain / group_year / group_funded_org
 #      (used as  /search?...&sort=group_org  and shown in the "Sort by" dropdown)
+#   3. filter "funding" (/search?...&filters_funding=funding:funded): projects that received funding
+#
+# Funding of a project:  <project> vivo:hasFundingVehicle <grant> .   ("received funding by")
+# Institution that received it ("administered by" on the grant):
+#   <grant> vivo:relates <role> . <role> a vivo:AdministratorRole . <role> obo:RO_0000052 <org> .
 #
 # The ptcris theme then shows a heading in the results each time the value changes
 # (themes/ptcris/js/search-grouping.js).
@@ -112,11 +118,53 @@
         LIMIT 1
 """ .
 
+# a project: the institution that received the funding (administers a grant funding the project)
+:groupingModifier_fundedOrg
+    a   <java:edu.cornell.mannlib.vitro.webapp.searchindex.documentBuilding.SelectQueryDocumentModifier> ,
+        <java:edu.cornell.mannlib.vitro.webapp.searchindex.documentBuilding.DocumentModifier> ;
+    rdfs:label "group by funded institution" ;
+    :hasTargetField "group_funded_org_s" ;
+    :hasSelectQuery """
+        PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        PREFIX vivo: <http://vivoweb.org/ontology/core#>
+        PREFIX obo:  <http://purl.obolibrary.org/obo/>
+        SELECT ?groupFundedOrg
+        WHERE {
+            ?uri vivo:hasFundingVehicle ?grant .
+            ?grant a vivo:Grant .
+            ?grant vivo:relates ?role .
+            ?role a vivo:AdministratorRole .
+            ?role obo:RO_0000052 ?org .
+            ?org a foaf:Organization .
+            ?org rdfs:label ?groupFundedOrg .
+        }
+        ORDER BY ?groupFundedOrg
+        LIMIT 1
+""" .
+
+# a project funded by a grant (value of the "funding" filter)
+:fundingModifier
+    a   <java:edu.cornell.mannlib.vitro.webapp.searchindex.documentBuilding.SelectQueryDocumentModifier> ,
+        <java:edu.cornell.mannlib.vitro.webapp.searchindex.documentBuilding.DocumentModifier> ;
+    rdfs:label "funding filter" ;
+    :hasTargetField "funding_s" ;
+    :hasSelectQuery """
+        PREFIX vivo: <http://vivoweb.org/ontology/core#>
+        SELECT DISTINCT ("funded" AS ?funding)
+        WHERE {
+            ?uri vivo:hasFundingVehicle ?grant .
+            ?grant a vivo:Grant .
+        }
+""" .
+
 # ---------------------------------------------------------------- sort options
 
 grp:field_group_org     a vitro-search:SearchField ; vitro-search:indexField "group_org_s" .
 grp:field_group_domain  a vitro-search:SearchField ; vitro-search:indexField "group_domain_s" .
 grp:field_group_year    a vitro-search:SearchField ; vitro-search:indexField "group_year_s" .
+grp:field_group_funded_org  a vitro-search:SearchField ; vitro-search:indexField "group_funded_org_s" .
+grp:field_funding       a vitro-search:SearchField ; vitro-search:indexField "funding_s" .
 
 grp:sort_group_org
     a vitro-search:Sort ;
@@ -147,3 +195,31 @@ grp:sort_group_year
     vitro-search:hasFallback search-ind:sort_name_raw_asc ;
     vitro-search:rank 72 ;
     vitro-search:display true .
+
+grp:sort_group_funded_org
+    a vitro-search:Sort ;
+    rdfs:label "Funded institution" ;
+    vitro-search:id "group_funded_org" ;
+    vitro-search:direction search-ind:ascending ;
+    vitro-search:sortField grp:field_group_funded_org ;
+    vitro-search:hasFallback search-ind:sort_name_raw_asc ;
+    vitro-search:rank 73 ;
+    vitro-search:display true .
+
+# ---------------------------------------------------------------- funding filter
+
+grp:filter_funding
+    a   vitro-search:Filter ;
+    rdfs:label "Funding"@en-US ;
+    vitro-search:id            "funding" ;
+    vitro-search:filterField   grp:field_funding ;
+    vitro-search:facetResults  true ;
+    vitro-search:public        true ;
+    vitro-search:hasKnownValue grp:filter_funding_funded .
+
+grp:filter_funding_funded
+    a   vitro-search:FilterValue ;
+    rdfs:label "Received funding"@en-US ;
+    vitro-search:id "funded" .
+
+search-ind:filter_group_search_filters  vitro-search:contains  grp:filter_funding .

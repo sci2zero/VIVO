@@ -37,6 +37,9 @@
 <#assign byOrg      = "&sort=group_org">
 <#assign byDomain   = "&sort=group_domain">
 <#assign byYear     = "&sort=group_year">
+<#-- projects that received funding, grouped by the institution that received it (searchGroupingPortugal.n3) -->
+<#assign fFunded    = "&filters_funding=" + ("funding:funded")?url>
+<#assign byFundedOrg = "&sort=group_funded_org">
 
 <#-- raw filter values, for the forms of the panels -->
 <#assign catPeople  = "category:http://vivoweb.org/ontology#vitroClassGrouppeople">
@@ -52,7 +55,7 @@
     "buttons": [
       { "label": "Obtain a list of projects grouped by the Portuguese Scientific Domain.", "url": searchBase + fProjects + byDomain },
       { "label": "Obtain list of projects based on a research topic.", "panel": "concept", "category": catProjects, "typeFilter": typeProject },
-      { "label": "Obtain a list of projects that received funding by researcher or PL.", "disabled": true },
+      { "label": "Obtain a list of projects that received funding by researcher or PI.", "labelv2": "Obtain a list of projects grouped by Organizations that received funding.", "url": searchBase + fProjects + fFunded + byFundedOrg },
       { "label": "Obtain a list of projects that received funding based on UN SDGs classification", "disabled": true }
     ],
     "infoTodo": "TODO: Projects info (iframe).",
@@ -82,9 +85,9 @@
     "optionsTitle": "Some options for searching Research Outputs",
     "buttons": [
       { "label": "Obtain a list of publications from scholars grouped by their institution.", "url": searchBase + fPubs + byOrg },
-      { "label": "Obtain a list of research outputs based on SDGs topics.", "disabled": true },
-      { "label": "Obtain a list of the Portuguese scientific publications", "disabled": true },
-      { "label": "Obtain a list of scientific publication in a range of time.", "panel": "yearRange", "category": catPubs, "typeFilter": "" }
+      { "label": "Obtain a list of the Portuguese scientific publications", "url": searchBase + fPubs + byDomain },
+      { "label": "Obtain a list of scientific publication in a range of time.", "panel": "yearRange", "category": catPubs, "typeFilter": "" },
+      { "label": "Obtain a list of research outputs based on SDGs topics.", "disabled": true }
     ],
     "infoTodo": "TODO: Research Outputs info (iframe).",
     "browseUrl": searchBase + "*&filters_category=" + ("category:http://vivoweb.org/ontology#vitroClassGrouppublications")?url
@@ -95,9 +98,9 @@
     "optionsTitle": "Some options for searching Activities",
     "buttons": [
       { "label": "Obtain a list of activities from scholars grouped by their institution.", "url": searchBase + fActivity + byOrg },
-      { "label": "Obtain a list of activities based on SDGs topics.", "disabled": true },
       { "label": "Obtain a list activities grouped by the Portuguese Scientific domains", "url": searchBase + fActivity + byDomain },
-      { "label": "Obtain a list of activities grouped by year.", "url": searchBase + fActivity + byYear }
+      { "label": "Obtain a list of activities grouped by year.", "url": searchBase + fActivity + byYear },
+      { "label": "Obtain a list of activities based on SDGs topics.", "disabled": true }
     ],
     "infoTodo": "TODO: Activities info (iframe).",
     "browseUrl": searchBase + "*&filters_type=" + ("type:http://vivoweb.org/ontology/core#Presentation")?url

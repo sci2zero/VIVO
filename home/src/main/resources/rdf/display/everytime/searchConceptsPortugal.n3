@@ -4,7 +4,11 @@
 #
 #   1. concepts_ss  - the stock modifier (searchFieldsConfigurationVivo.n3) only follows
 #                     vivo:hasSubjectArea. hasResearchArea is NOT a sub-property of it (both are
-#                     sub-properties of vivo:hasAssociatedConcept), so research areas are added here.
+#                     sub-properties of vivo:hasAssociatedConcept), so research areas are added here
+#                     as a second query OF THAT SAME MODIFIER. Do not add a separate modifier for
+#                     concepts_ss: when two modifiers write one field, each one's values arrive as a
+#                     single list (SelectQueryDocumentModifier -> addField(name, Object...)) and Solr
+#                     stores them as text "[uri]" / "[]", so the filter and facet labels break.
 #   2. ALLTEXT      - the labels of the concepts are added to the free text, so a keyword typed on
 #                     the People page ("physics") also finds people tagged with that concept.
 #   3. filter       - /search?querytext=*&filters_concepts=concepts:<concept URI>
@@ -27,11 +31,8 @@
 
 # ---------------------------------------------------------------- index fields
 
-:conceptsModifier_researchArea
-    a   <java:edu.cornell.mannlib.vitro.webapp.searchindex.documentBuilding.SelectQueryDocumentModifier> ,
-        <java:edu.cornell.mannlib.vitro.webapp.searchindex.documentBuilding.DocumentModifier> ;
-    rdfs:label "concepts filter (research areas)" ;
-    :hasTargetField "concepts_ss" ;
+# research areas, as a second query of the stock concepts modifier (see 1. above)
+:vitrodocumentModifier_concepts_filter
     :hasSelectQuery """
         PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         PREFIX vivo: <http://vivoweb.org/ontology/core#>
@@ -39,7 +40,6 @@
         WHERE {
             ?uri vivo:hasResearchArea ?concept .
             ?concept rdf:type <http://www.w3.org/2004/02/skos/core#Concept> .
-            # already added by the stock modifier
             FILTER NOT EXISTS { ?uri vivo:hasSubjectArea ?concept }
         }
 """ .

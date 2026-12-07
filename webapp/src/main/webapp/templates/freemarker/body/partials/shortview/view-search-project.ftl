@@ -57,8 +57,9 @@
 </div>
 
 <#-- hidden marker read by themes/ptcris/js/search-grouping.js -->
-<#assign gOrg = ""><#assign gDomain = ""><#assign gYear = "">
+<#assign gOrg = ""><#assign gDomain = ""><#assign gYear = ""><#assign gFundedOrg = "">
 <#if groupOrg?? && groupOrg?has_content && (groupOrg[0].groupOrg)??><#assign gOrg = groupOrg[0].groupOrg></#if>
+<#if groupFundedOrg?? && groupFundedOrg?has_content && (groupFundedOrg[0].groupFundedOrg)??><#assign gFundedOrg = groupFundedOrg[0].groupFundedOrg></#if>
 <#if groupDomain?? && groupDomain?has_content && (groupDomain[0].groupDomain)??><#assign gDomain = groupDomain[0].groupDomain></#if>
 <#if groupYear?? && groupYear?has_content && (groupYear[0].groupYear)??><#assign gYear = groupYear[0].groupYear></#if>
-<span class="group-key" hidden data-org="${gOrg?html}" data-domain="${gDomain?html}" data-year="${gYear?html}"></span>
+<span class="group-key" hidden data-org="${gOrg?html}" data-domain="${gDomain?html}" data-year="${gYear?html}" data-funded-org="${gFundedOrg?html}"></span>

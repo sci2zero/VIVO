@@ -35,7 +35,6 @@
             <h2>${i18n().intro_title}</h2>
 
             <p>${i18n().intro_para1}</p>
-            <p>${i18n().intro_para2}</p>
 
 
         </section> <!-- #intro -->

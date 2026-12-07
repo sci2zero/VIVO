@@ -28,6 +28,14 @@
 <#--add the VIVO-ORCID interface -->
 <#include "individual-orcidInterface.ftl">
 
+<#-- Co-author / co-investigator (grants) / co-participant (project teams) network links. Authorship is
+     checked before the properties are pulled below, because pulling removes it from propertyGroups.
+     Grant and project participation come from the coInvestigation / coParticipation data getters
+     (display/everytime/ptcrisProfileDataGetters.n3). -->
+<#assign isAuthor = p.hasVisualizationStatements(propertyGroups, "${core}relatedBy", "${core}Authorship")>
+<#assign isInvestigator = coInvestigation?has_content>
+<#assign isCoParticipant = coParticipation?has_content>
+
 <#-- Properties shown on this page (pulled, so they are not repeated in the tabs) -->
 <#assign title          = propertyGroups.pullProperty("http://purl.obolibrary.org/obo/ARG_2000028","http://www.w3.org/2006/vcard/ns#Title")!>
 <#assign orcid          = propertyGroups.pullProperty("${core}orcidId")!>
@@ -70,6 +78,19 @@
     <@pt.sideCard label=i18n().ptcris_education properties=[education] editable=editable />
     <@pt.sideCard label=i18n().ptcris_scientific_domains properties=[researchAreas, subjectAreas] editable=editable />
     <@pt.indicators indicatorLinks />
+    <#if isAuthor || isInvestigator || isCoParticipant>
+        <section class="pt-side-card pt-visualizations">
+            <#if isAuthor>
+                <h3><img src="${urls.images}/visualization/coauthorship/co_author_icon.png" alt="" /><a href="${individual.coAuthorVisUrl()}" title="${i18n().co_author_network}">${i18n().co_author_network}</a></h3>
+            </#if>
+            <#if isInvestigator>
+                <h3><img src="${urls.images}/visualization/coauthorship/co_investigator_icon.png" alt="" /><a href="${individual.coInvestigatorVisUrl()}" title="${i18n().co_investigator_network}">${i18n().co_investigator_network_capitalized}</a></h3>
+            </#if>
+            <#if isCoParticipant>
+                <h3><img src="${urls.images}/visualization/coauthorship/co_investigator_icon.png" alt="" /><a href="${individual.coParticipantVisUrl()}" title="${i18n().co_participant_network}">${i18n().co_participant_network_capitalized}</a></h3>
+            </#if>
+        </section>
+    </#if>
     <#include "individual-contactInfo.ftl">
 </#assign>
 
@@ -124,19 +145,23 @@
 
     <#assign positionsHtml><#include "individual-positions.ftl"></#assign>
     <#assign overviewHtml><#include "individual-overview.ftl"></#assign>
-    <#if positionsHtml?trim?has_content || overviewHtml?trim?has_content>
+    <#if overviewHtml?trim?has_content>
+        <section class="pt-card pt-overview" role="region">
+            <h2>${i18n().ptcris_overview}</h2>
+            <div class="pt-overview-body">
+                ${overviewHtml}
+                <#if overview?has_content && overview.statements?has_content>
+                    <button type="button" class="pt-pill pt-copy" data-copy=".pt-overview-body .overview-value">${i18n().ptcris_copy}</button>
+                </#if>
+            </div>
+        </section>
+    </#if>
+
+    <#if positionsHtml?trim?has_content>
         <section class="pt-card pt-affiliations" role="region">
             <h2>${i18n().ptcris_affiliations}</h2>
-            <div class="pt-affiliations-body">
-                <div class="pt-affiliations-positions">
-                    ${positionsHtml}
-                </div>
-                <div class="pt-affiliations-bio">
-                    ${overviewHtml}
-                    <#if overview?has_content && overview.statements?has_content>
-                        <button type="button" class="pt-pill pt-copy" data-copy=".pt-affiliations-bio .overview-value">${i18n().ptcris_copy}</button>
-                    </#if>
-                </div>
+            <div class="pt-affiliations-positions">
+                ${positionsHtml}
             </div>
         </section>
     </#if>

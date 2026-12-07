@@ -186,6 +186,12 @@ public class ShortURLVisualizationController extends FreemarkerHttpServlet {
 
 			parameters.put(VisualizationFrameworkConstants.VIS_MODE_KEY,
 					   VisualizationFrameworkConstants.COPI_VIS_MODE);
+
+		} else if (VisualizationFrameworkConstants.COPARTICIPANT_VIS_SHORT_URL
+				.equalsIgnoreCase(matchedPatternGroups.get(0))) {
+
+			parameters.put(VisualizationFrameworkConstants.VIS_MODE_KEY,
+					   VisualizationFrameworkConstants.COPARTICIPANT_VIS_MODE);
 		} else {
 
 			/*

@@ -43,12 +43,14 @@ public class VisualizationsDependencyInjector {
         handlers.put("person_level", personLevel);
         handlers.put("author-network", personLevel);
         handlers.put("investigator-network", personLevel);
+        handlers.put("participant-network", personLevel);
         TemporalPublicationVisualizationRequestHandler pubTemporal = new
                 TemporalPublicationVisualizationRequestHandler();
         handlers.put("entity_comparison", pubTemporal);
         handlers.put("pub_temporal", pubTemporal);
         handlers.put("publication-graph", pubTemporal);
         handlers.put("coprincipalinvestigator", new CoPIGrantCountRequestHandler());
+        handlers.put("coparticipant", new CoPIGrantCountRequestHandler(true));
         TemporalGrantVisualizationRequestHandler grantTemporal = new
                 TemporalGrantVisualizationRequestHandler();
         handlers.put("entity_grant_count", grantTemporal);

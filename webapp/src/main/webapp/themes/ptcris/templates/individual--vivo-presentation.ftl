@@ -28,8 +28,11 @@
 <#assign obo = "http://purl.obolibrary.org/obo/">
 <#assign description    = propertyGroups.pullProperty("${core}description")!>
 <#assign participants   = propertyGroups.pullProperty("${obo}BFO_0000055", "${obo}BFO_0000023")!>
+<#assign authors        = propertyGroups.pullProperty("${core}relatedBy", "${core}Authorship")!>
 <#assign date           = propertyGroups.pullProperty("${core}dateTimeInterval", "${core}DateTimeInterval")!>
+<#assign dateValues     = pt.pullAll(propertyGroups, "${core}dateTimeValue")>
 <#assign event          = propertyGroups.pullProperty("${obo}BFO_0000050", "http://purl.org/NET/c4dm/event.owl#Event")!>
+<#assign presentedAt    = propertyGroups.pullProperty("http://purl.org/ontology/bibo/presentedAt")!>
 <#assign subjectAreas   = propertyGroups.pullProperty("${core}hasSubjectArea")!>
 <#assign researchAreas  = propertyGroups.pullProperty("${core}hasResearchArea")!>
 
@@ -60,9 +63,9 @@
 
 <#-- sidebar first, so the main column can take the full width when it is empty -->
 <#assign sideHtml>
-    <@pt.sideCard label=i18n().ptcris_role_performed properties=[participants] editable=editable />
-    <@pt.sideCard label=i18n().ptcris_date properties=[date] editable=editable />
-    <@pt.sideCard label=i18n().ptcris_event properties=[event] editable=editable />
+    <@pt.sideCard label=i18n().ptcris_role_performed properties=[participants, authors] editable=editable />
+    <@pt.sideCard label=i18n().ptcris_date properties=[date] + pt.shownVariants(dateValues, editable) editable=editable />
+    <@pt.sideCard label=i18n().ptcris_event properties=[event, presentedAt] editable=editable />
     <@pt.sideCard label=i18n().ptcris_scientific_domains properties=[subjectAreas, researchAreas] editable=editable />
     <@pt.indicators indicatorLinks />
 </#assign>

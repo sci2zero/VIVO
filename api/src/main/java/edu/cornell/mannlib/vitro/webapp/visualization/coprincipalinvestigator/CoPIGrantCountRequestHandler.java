@@ -18,6 +18,7 @@ import edu.cornell.mannlib.vitro.webapp.controller.VitroRequest;
 import edu.cornell.mannlib.vitro.webapp.controller.freemarker.responsevalues.ResponseValues;
 import edu.cornell.mannlib.vitro.webapp.controller.visualization.DataVisualizationController;
 import edu.cornell.mannlib.vitro.webapp.controller.visualization.VisualizationFrameworkConstants;
+import edu.cornell.mannlib.vitro.webapp.visualization.collaborationutils.CoInvestigationData;
 import edu.cornell.mannlib.vitro.webapp.visualization.collaborationutils.CollaborationData;
 import edu.cornell.mannlib.vitro.webapp.visualization.exceptions.MalformedQueryParametersException;
 import edu.cornell.mannlib.vitro.webapp.visualization.valueobjects.Collaborator;
@@ -28,6 +29,21 @@ import edu.cornell.mannlib.vitro.webapp.visualization.visutils.VisualizationRequ
 
 public class CoPIGrantCountRequestHandler implements VisualizationRequestHandler {
 
+	/* PTCRIS: true = co-participant network (project teams) instead of co-investigators on grants */
+	private final boolean projects;
+
+	public CoPIGrantCountRequestHandler() {
+		this(false);
+	}
+
+	public CoPIGrantCountRequestHandler(boolean projects) {
+		this.projects = projects;
+	}
+
+	/* used in the names of the downloaded files */
+	private String networkName() {
+		return projects ? "co-participant" : "co-investigator";
+	}
 
 	@Override
 	public Object generateAjaxVisualization(VitroRequest vitroRequest, Log log,
@@ -58,7 +74,7 @@ public class CoPIGrantCountRequestHandler implements VisualizationRequestHandler
 		Model constructedModel = constructQueryRunner.getConstructedModel();
 
 		QueryRunner<CollaborationData> queryManager =
-				new CoPIGrantCountQueryRunner(egoURI, vitroRequest, log);
+				new CoPIGrantCountQueryRunner(egoURI, vitroRequest, log, projects);
 
 		CollaborationData investigatorNodesAndEdges = queryManager.getQueryResult();
 
@@ -74,6 +90,13 @@ public class CoPIGrantCountRequestHandler implements VisualizationRequestHandler
 			 * be rendered.
 			 * */
 				return prepareCoPIsCountPerYearDataResponse(investigatorNodesAndEdges);
+
+		} else if (VisualizationFrameworkConstants.ACTIVITIES_COUNT_PER_YEAR_VIS_MODE
+				.equalsIgnoreCase(visMode)) {
+			/*
+			 * Grants (or projects) per year, for the person level page.
+			 * */
+				return prepareActivitiesCountPerYearDataResponse(investigatorNodesAndEdges);
 
 		} else if (VisualizationFrameworkConstants.COPIS_LIST_VIS_MODE
 				.equalsIgnoreCase(visMode)) {
@@ -116,7 +139,7 @@ public class CoPIGrantCountRequestHandler implements VisualizationRequestHandler
 
 		StringBuilder csvFileContent = new StringBuilder();
 
-		csvFileContent.append("Co-investigator, Count\n");
+		csvFileContent.append(projects ? "Co-participant, Count\n" : "Co-investigator, Count\n");
 
 		for (Collaborator currNode : coPIData.getCollaborators()) {
 
@@ -142,7 +165,7 @@ public class CoPIGrantCountRequestHandler implements VisualizationRequestHandler
 
 		StringBuilder csvFileContent = new StringBuilder();
 
-		csvFileContent.append("Year, Count, Co-investigator(s)\n");
+		csvFileContent.append(projects ? "Year, Count, Co-participant(s)\n" : "Year, Count, Co-investigator(s)\n");
 
 		for (Map.Entry<String, Set<Collaborator>> currentEntry : yearToCoPI.entrySet()) {
 
@@ -187,13 +210,13 @@ public class CoPIGrantCountRequestHandler implements VisualizationRequestHandler
 
 			outputFileName = UtilityFunctions.slugify(piNodesAndEdges
 									.getEgoCollaborator().getCollaboratorName())
-			+ "_co-investigators-per-year" + ".csv";
+			+ "_" + networkName() + "s-per-year" + ".csv";
 
 			yearToCoPIs = UtilityFunctions.getActivityYearToCollaborators(piNodesAndEdges);
 
 		} else {
 
-			outputFileName = "no_co-investigators-per-year" + ".csv";
+			outputFileName = "no_" + networkName() + "s-per-year" + ".csv";
 		}
 
         Map<String, String> fileData = new HashMap<String, String>();
@@ -203,6 +226,44 @@ public class CoPIGrantCountRequestHandler implements VisualizationRequestHandler
 					 "application/octet-stream");
 		fileData.put(DataVisualizationController.FILE_CONTENT_KEY,
 					 getCoPIsPerYearCSVContent(yearToCoPIs));
+
+		return fileData;
+	}
+
+	/**
+	 * Provides response when a csv file containing the number of grants (or projects) per
+	 * year is requested.
+	 * @param coPIData Co Principal Investigator Data
+	 */
+	private Map<String, String> prepareActivitiesCountPerYearDataResponse(CollaborationData coPIData) {
+
+		String activities = projects ? "projects" : "grants";
+		String outputFileName = "no_" + activities + "-per-year" + ".csv";
+		StringBuilder csvFileContent = new StringBuilder("Year, Count\n");
+
+		if (coPIData.getEgoCollaborator() != null) {
+			outputFileName = UtilityFunctions.slugify(coPIData.getEgoCollaborator()
+															.getCollaboratorName())
+									+ "_" + activities + "-per-year" + ".csv";
+
+			Map<String, Integer> yearToCount = new TreeMap<String, Integer>(
+					UtilityFunctions.getYearToActivityCount(
+							((CoInvestigationData) coPIData).getGrants().values()));
+			for (Map.Entry<String, Integer> currentEntry : yearToCount.entrySet()) {
+				csvFileContent.append(StringEscapeUtils.escapeCsv(currentEntry.getKey()));
+				csvFileContent.append(",");
+				csvFileContent.append(currentEntry.getValue());
+				csvFileContent.append("\n");
+			}
+		}
+
+        Map<String, String> fileData = new HashMap<String, String>();
+		fileData.put(DataVisualizationController.FILE_NAME_KEY,
+					 outputFileName);
+		fileData.put(DataVisualizationController.FILE_CONTENT_TYPE_KEY,
+					 "application/octet-stream");
+		fileData.put(DataVisualizationController.FILE_CONTENT_KEY,
+					 csvFileContent.toString());
 
 		return fileData;
 	}
@@ -220,10 +281,10 @@ public class CoPIGrantCountRequestHandler implements VisualizationRequestHandler
 
 			outputFileName = UtilityFunctions.slugify(coPIData.getEgoCollaborator()
 															.getCollaboratorName())
-									+ "_co-investigators" + ".csv";
+									+ "_" + networkName() + "s" + ".csv";
 
 		} else {
-			outputFileName = "no_co-investigators" + ".csv";
+			outputFileName = "no_" + networkName() + "s" + ".csv";
 		}
 
         Map<String, String> fileData = new HashMap<String, String>();
@@ -265,10 +326,10 @@ public class CoPIGrantCountRequestHandler implements VisualizationRequestHandler
 
 			outputFileName = UtilityFunctions.slugify(coPIData.getEgoCollaborator()
 															.getCollaboratorName())
-									+ "_co-investigator-network.graphml" + ".xml";
+									+ "_" + networkName() + "-network.graphml" + ".xml";
 
 		} else {
-			outputFileName = "no_co-investigator-network.graphml" + ".xml";
+			outputFileName = "no_" + networkName() + "-network.graphml" + ".xml";
 		}
 
 		CoPIGraphMLWriter coPIGraphMLWriter =

@@ -114,8 +114,12 @@ public class PersonLevelRequestHandler implements VisualizationRequestHandler {
 			VitroRequest vitroRequest, Log log, Dataset dataset, String egoURI,
 			String visMode) throws MalformedQueryParametersException {
 
-		if (VisualizationFrameworkConstants.COPI_VIS_MODE.equalsIgnoreCase(visMode)) {
-			CoPIGrantCountQueryRunner coPIQueryManager = new CoPIGrantCountQueryRunner(egoURI, vitroRequest, log);
+		/* PTCRIS: the co-participant network is the co-PI vis on project teams instead of grants */
+		boolean projects = VisualizationFrameworkConstants.COPARTICIPANT_VIS_MODE.equalsIgnoreCase(visMode);
+
+		if (projects || VisualizationFrameworkConstants.COPI_VIS_MODE.equalsIgnoreCase(visMode)) {
+			CoPIGrantCountQueryRunner coPIQueryManager =
+					new CoPIGrantCountQueryRunner(egoURI, vitroRequest, log, projects);
 
 			CoInvestigationData coPIData = coPIQueryManager.getQueryResult();
 
@@ -153,12 +157,27 @@ public class PersonLevelRequestHandler implements VisualizationRequestHandler {
 
 	    	SparklineData uniqueCopisSparklineVO = uniqueCopisVisCodeGenerator.getValueObjectContainer();
 
+	    	if (projects) {
+	    		/* the generators link the downloads to the grant data */
+	    		if (grantSparklineVO.getDownloadDataLink() != null) {
+	    			grantSparklineVO.setDownloadDataLink(UtilityFunctions.getCSVDownloadURL(egoURI,
+	    					VisualizationFrameworkConstants.CO_PARTICIPANT_VIS,
+	    					VisualizationFrameworkConstants.ACTIVITIES_COUNT_PER_YEAR_VIS_MODE));
+	    		}
+	    		if (uniqueCopisSparklineVO.getDownloadDataLink() != null) {
+	    			uniqueCopisSparklineVO.setDownloadDataLink(UtilityFunctions.getCSVDownloadURL(egoURI,
+	    					VisualizationFrameworkConstants.CO_PARTICIPANT_VIS,
+	    					VisualizationFrameworkConstants.COPIS_COUNT_PER_YEAR_VIS_MODE));
+	    		}
+	    	}
+
 	    	return prepareCoPIStandaloneResponse(
 					egoURI,
 					grantSparklineVO,
 					uniqueCopisSparklineVO,
 					coPIData,
-	    			vitroRequest);
+	    			vitroRequest,
+	    			projects);
 
         } else {
 
@@ -257,9 +276,13 @@ public class PersonLevelRequestHandler implements VisualizationRequestHandler {
 					SparklineData egoGrantSparklineVO,
 					SparklineData uniqueCopisSparklineVO,
 					CollaborationData coPIVO,
-					VitroRequest vitroRequest) {
+					VitroRequest vitroRequest,
+					boolean projects) {
 
 		Map<String, Object> body = new HashMap<String, Object>();
+
+		/* coPIPersonLevelD3.ftl: project wording and the coparticipant data service */
+		body.put("projectNetwork", projects);
 
         body.put("egoURIParam", egoURI);
 

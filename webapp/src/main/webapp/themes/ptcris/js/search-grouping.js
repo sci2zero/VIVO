@@ -1,16 +1,18 @@
 /* PTCRIS: show a heading in the search results each time the grouping value changes.
  *
- * Works when the results are sorted with  sort=group_org | group_domain | group_year
+ * Works when the results are sorted with  sort=group_org | group_domain | group_year | group_funded_org
  * (those sorts are defined in rdf/display/everytime/searchGroupingPortugal.n3).
  * Every result card carries a hidden  <span class="group-key" data-org data-domain data-year>
- * (see view-search-person.ftl / view-search-grouped.ftl); results without it, or without a
+ * (see view-search-person.ftl / view-search-grouped.ftl; project cards also have data-funded-org,
+ * view-search-project.ftl); results without it, or without a
  * value, are put under a "not specified" heading.
  */
 (function () {
     var GROUPS = {
         group_org:    { attr: "data-org",    empty: "Institution not specified" },
         group_domain: { attr: "data-domain", empty: "Scientific domain not specified" },
-        group_year:   { attr: "data-year",   empty: "Year not specified" }
+        group_year:   { attr: "data-year",   empty: "Year not specified" },
+        group_funded_org: { attr: "data-funded-org", empty: "Funded institution not specified" }
     };
 
     function run() {

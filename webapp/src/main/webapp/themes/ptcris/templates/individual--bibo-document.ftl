@@ -35,7 +35,7 @@
 <#assign keywords       = propertyGroups.pullProperty("${core}freetextKeyword")!>
 <#assign subjectAreas   = propertyGroups.pullProperty("${core}hasSubjectArea")!>
 <#assign authors        = propertyGroups.pullProperty("${core}relatedBy", "${core}Authorship")!>
-<#assign issueDate      = propertyGroups.pullProperty("${core}dateTimeValue")!>
+<#assign issueDates     = pt.pullAll(propertyGroups, "${core}dateTimeValue")>
 <#assign publisher      = propertyGroups.pullProperty("${core}publisher")!>
 <#assign venue          = propertyGroups.pullProperty("${core}hasPublicationVenue")!>
 <#assign doi            = propertyGroups.pullProperty("${bibo}doi")!>
@@ -70,7 +70,7 @@
 
 <#-- sidebar first, so the main column can take the full width when it is empty -->
 <#assign sideHtml>
-    <@pt.sideCard label=i18n().ptcris_issue_date properties=[issueDate] editable=editable />
+    <@pt.sideCard label=i18n().ptcris_issue_date properties=pt.shownVariants(issueDates, editable) editable=editable />
     <@pt.sideCard label=i18n().ptcris_publisher properties=[publisher] editable=editable />
     <@pt.sideCard label=i18n().ptcris_published_in properties=[venue, volume, issue] editable=editable />
     <@pt.sideCard label="DOI" properties=[doi] editable=editable />

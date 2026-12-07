@@ -26,7 +26,7 @@
 <#assign obo = "http://purl.obolibrary.org/obo/">
 <#assign overview       = propertyGroups.pullProperty("${core}overview")!>
 <#assign description    = propertyGroups.pullProperty("${core}description")!>
-<#assign date           = propertyGroups.pullProperty("${core}dateTimeValue")!>
+<#assign dates          = pt.pullAll(propertyGroups, "${core}dateTimeValue")>
 <#assign period         = propertyGroups.pullProperty("${core}dateTimeInterval", "${core}DateTimeInterval")!>
 <#assign webpage        = propertyGroups.pullProperty("${obo}ARG_2000028", "http://www.w3.org/2006/vcard/ns#URL")!>
 <#assign location       = propertyGroups.pullProperty("${obo}RO_0001025")!>
@@ -56,7 +56,7 @@
 
 <#-- sidebar first, so the main column can take the full width when it is empty -->
 <#assign sideHtml>
-    <@pt.sideCard label=i18n().ptcris_date properties=[date] editable=editable />
+    <@pt.sideCard label=i18n().ptcris_date properties=pt.shownVariants(dates, editable) editable=editable />
     <@pt.sideCard label=i18n().ptcris_period properties=[period] editable=editable />
     <@pt.sideCard label=i18n().websites properties=[webpage] editable=editable />
     <@pt.sideCard label=i18n().ptcris_location properties=[location] editable=editable />

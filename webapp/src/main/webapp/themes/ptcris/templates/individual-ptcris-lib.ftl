@@ -65,6 +65,34 @@
     <#return uris>
 </#function>
 
+<#-- all variants of a property (the base property and its faux properties, e.g. vivo:dateTimeValue and
+     "publication date"), pulled out of the property groups; pullProperty(uri) only returns the first one -->
+<#function pullAll groups propertyUri>
+    <#local found = []>
+    <#list 1..20 as i>
+        <#local ptm = groups.pullProperty(propertyUri)!>
+        <#if !ptm?has_content>
+            <#break>
+        </#if>
+        <#local found = found + [ptm]>
+    </#list>
+    <#return found>
+</#function>
+
+<#-- variants to show: all of them for editors (each with its add link), otherwise only the first one
+     with values, since the variants list the same statements -->
+<#function shownVariants variants editable>
+    <#if editable>
+        <#return variants>
+    </#if>
+    <#list variants as v>
+        <#if statementsOf(v)?has_content>
+            <#return [v]>
+        </#if>
+    </#list>
+    <#return []>
+</#function>
+
 <#function hasValues properties editable>
     <#list properties as property>
         <#if property?has_content && (editable || statementsOf(property)?has_content)>
@@ -202,8 +230,32 @@
     <div class="pt-downloads">
         <span>${i18n().ptcris_download_data}</span>
         <#if individual.rdfUrl??>
-            <a class="pt-pill" href="${individual.rdfUrl}">RDF</a>
+            <button type="button" class="pt-pill" onclick="var d = document.getElementById('pt-dialog-rdf'); d.returnValue = ''; d.showModal();">RDF</button>
         </#if>
-        <button type="button" class="pt-pill" onclick="window.print();">PDF</button>
+        <button type="button" class="pt-pill" onclick="var d = document.getElementById('pt-dialog-pdf'); d.returnValue = ''; d.showModal();">PDF</button>
     </div>
+
+    <#-- download confirmations (native dialogs; "Cancel" closes them via method="dialog") -->
+    <#if individual.rdfUrl??>
+        <dialog id="pt-dialog-rdf" class="pt-dialog">
+            <form method="dialog">
+                <h3>Download RDF</h3>
+                <p>You are about to download this record as RDF. Please use the downloaded data in accordance with the <a href="${urls.base}/termsOfUse" target="_blank">Terms of Use</a>.</p>
+                <div class="pt-dialog-buttons">
+                    <a class="pt-pill" href="${individual.rdfUrl}" onclick="this.closest('dialog').close();">Download RDF</a>
+                    <button class="pt-pill" value="cancel">Cancel</button>
+                </div>
+            </form>
+        </dialog>
+    </#if>
+    <dialog id="pt-dialog-pdf" class="pt-dialog" onclose="if (this.returnValue === 'pdf') { window.print(); }">
+        <form method="dialog">
+            <h3>Download PDF</h3>
+            <p>You are about to download a PDF copy of this record. Please use the PDF in accordance with the <a href="${urls.base}/termsOfUse" target="_blank">Terms of Use</a>.</p>
+            <div class="pt-dialog-buttons">
+                <button class="pt-pill" value="pdf">Download PDF</button>
+                <button class="pt-pill" value="cancel">Cancel</button>
+            </div>
+        </form>
+    </dialog>
 </#macro>

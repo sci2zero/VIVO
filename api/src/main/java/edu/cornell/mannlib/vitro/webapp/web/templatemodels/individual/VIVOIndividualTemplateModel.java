@@ -82,6 +82,12 @@ public class VIVOIndividualTemplateModel extends IndividualTemplateModel {
     	return getVisUrl(url);
     }
 
+    public String coParticipantVisUrl() {
+    	String url =
+    	    BASE_VISUALIZATION_URL + "/" + VisualizationFrameworkConstants.COPARTICIPANT_VIS_SHORT_URL + "/";
+    	return getVisUrl(url);
+    }
+
     public String temporalGraphUrl() {
         String url =
             BASE_VISUALIZATION_URL + "/" + VisualizationFrameworkConstants.PUBLICATION_TEMPORAL_VIS_SHORT_URL + "/";

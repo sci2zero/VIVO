@@ -1,12 +1,47 @@
 <#-- $This file is distributed under the terms of the license in LICENSE$ -->
 
+<#-- PTCRIS: projectNetwork = co-participant network (project teams), see PersonLevelRequestHandler -->
+<#assign projectNetwork = projectNetwork!false>
+<#assign copiVis = projectNetwork?then("coparticipant", "coprincipalinvestigator")>
+<#if projectNetwork>
+    <#assign copiKeys = {
+        "co_investigators_capitalized": "co_participants_capitalized",
+        "investigator_capitalized": "participant_capitalized",
+        "grants_with": "projects_with",
+        "grant_s_capitalized": "project_s_capitalized",
+        "co_investigator_s_capitalized": "co_participant_s_capitalized",
+        "investigator_name": "participant_name",
+        "co_investigator_network_capitalized": "co_participant_network_capitalized",
+        "co_investigator": "co_participant",
+        "currently_no_grants_for": "currently_no_projects_for",
+        "this_investigator": "this_participant",
+        "incomplete_grant_data_note1": "incomplete_project_data_note1",
+        "incomplete_grant_data_note2": "incomplete_project_data_note2",
+        "incomplete_grant_data_note3": "incomplete_project_data_note3",
+        "grant_info_for_all_years": "project_info_for_all_years",
+        "grant_sparkline_note": "project_sparkline_note",
+        "grants_per_year": "projects_per_year",
+        "grants_capitalized": "projects_capitalized",
+        "grant": "project",
+        "grants": "projects",
+        "grant_per_year": "project_per_year",
+        "unique_coinvestigators": "unique_coparticipants",
+        "co_investigators": "co_participants",
+        "unique_coinvestigators_per_year": "unique_coparticipants_per_year"
+    }>
+</#if>
+<#-- PTCRIS: grant wording, or project wording for the co-participant network (copiKeys is set by
+     coPIPersonLevelD3.ftl when projectNetwork is true) -->
+<#assign copiKeys = copiKeys!{}>
+<#function copiLabel key><#return i18n()[copiKeys[key]!key]></#function>
+
 <#assign standardVisualizationURLRoot ="/visualization">
 <#assign shortVisualizationURLRoot ="/vis">
 <#assign ajaxVisualizationURLRoot ="/visualizationAjax">
 <#assign dataVisualizationURLRoot ="/visualizationData">
 
 <#assign egoURI ="${egoURIParam?url}">
-<#assign egoCoInvestigationDataFeederURL = '${urls.base}${dataVisualizationURLRoot}?vis=coprincipalinvestigator&uri=${egoURI}&vis_mode=copi_network_stream&labelField=label'>
+<#assign egoCoInvestigationDataFeederURL = '${urls.base}${dataVisualizationURLRoot}?vis=${copiVis}&uri=${egoURI}&vis_mode=copi_network_stream&labelField=label'>
 
 <#assign coauthorshipURL = '${urls.base}${shortVisualizationURLRoot}/author-network/?uri=${egoURI}'>
 
@@ -16,8 +51,8 @@
     <#assign coauthorshipURL = '${urls.base}${shortVisualizationURLRoot}/author-network/?uri=${egoURI}'>
 </#if>
 
-<#assign egoCoInvestigatorsListDataFileURL = '${urls.base}${dataVisualizationURLRoot}?vis=coprincipalinvestigator&uri=${egoURI}&vis_mode=copis'>
-<#assign egoCoInvestigationNetworkDataFileURL = '${urls.base}${dataVisualizationURLRoot}?vis=coprincipalinvestigator&uri=${egoURI}&vis_mode=copi_network_download'>
+<#assign egoCoInvestigatorsListDataFileURL = '${urls.base}${dataVisualizationURLRoot}?vis=${copiVis}&uri=${egoURI}&vis_mode=copis'>
+<#assign egoCoInvestigationNetworkDataFileURL = '${urls.base}${dataVisualizationURLRoot}?vis=${copiVis}&uri=${egoURI}&vis_mode=copi_network_download'>
 
 <#assign coAuthorIcon = '${urls.images}/visualization/coauthorship/co_author_icon.png'>
 
@@ -42,11 +77,11 @@ var visualizationDataRoot = "${dataVisualizationURLRoot}";
 
 // -->
 var i18nStringsCoPi = {
-    coInvestigatorString: '${i18n().co_investigators_capitalized?js_string}',
-    investigatorString: '${i18n().investigator_capitalized?js_string}',
-    grantsWithString: '${i18n().grants_with?js_string}',
-    grantsCapitalized: '${i18n().grant_s_capitalized?js_string}',
-    coInvestigatorCapitalized: '${i18n().co_investigator_s_capitalized?js_string}'
+    coInvestigatorString: '${copiLabel("co_investigators_capitalized")?js_string}',
+    investigatorString: '${copiLabel("investigator_capitalized")?js_string}',
+    grantsWithString: '${copiLabel("grants_with")?js_string}',
+    grantsCapitalized: '${copiLabel("grant_s_capitalized")?js_string}',
+    coInvestigatorCapitalized: '${copiLabel("co_investigator_s_capitalized")?js_string}'
 };
 var i18nStringsPersonLvl = {
     fileCapitalized: '${i18n().file_capitalized?js_string}',
@@ -216,9 +251,9 @@ $(document).ready(function(){
                 var chordInfoDiv = d3.select('#chord-info-div');
                 var hoverMsg = labels[i] + "<br/>";
                 if (i > 0) {
-                    hoverMsg += matrix[i][0] + " Joint ${i18n().grant_s_capitalized}<br/>";
+                    hoverMsg += matrix[i][0] + " Joint ${copiLabel("grant_s_capitalized")}<br/>";
                 } else {
-                    hoverMsg += "${coInvestigatorData.collaboratorsCount} ${i18n().co_investigator_s_capitalized}<br/>";
+                    hoverMsg += "${coInvestigatorData.collaboratorsCount} ${copiLabel("co_investigator_s_capitalized")}<br/>";
                 }
 
                 chordInfoDiv.html(hoverMsg);
@@ -257,12 +292,12 @@ $(document).ready(function(){
 
 
 <div id="body">
-    <div  class="sub_headings"><h2><a href="${egoVivoProfileURL}" title="${i18n().investigator_name}"><span id="ego_label"></span></a><br />${i18n().co_investigator_network_capitalized} </h2></div>
+    <div  class="sub_headings"><h2><a href="${egoVivoProfileURL}" title="${copiLabel("investigator_name")}"><span id="ego_label"></span></a><br />${copiLabel("co_investigator_network_capitalized")} </h2></div>
 
     <#if (numOfInvestigators?? && numOfInvestigators > 0) >
 
         <#if (numOfCoInvestigations?? && numOfCoInvestigations > 0) || (numOfInvestigators?? && numOfInvestigators > 0) >
-                <div class = "graphml-file-link"><a href="${egoCoInvestigationNetworkDataFileURL}" title="${i18n().co_investigator}">(GraphML ${i18n().file_capitalized})</a></div>
+                <div class = "graphml-file-link"><a href="${egoCoInvestigationNetworkDataFileURL}" title="${copiLabel("co_investigator")}">(GraphML ${i18n().file_capitalized})</a></div>
         </#if>
 
     </#if>
@@ -286,21 +321,21 @@ $(document).ready(function(){
         </div>
     <#else>
         <#if numOfInvestigators?? && numOfInvestigators <= 0 >
-            <#assign investigatorsText = "multi-investigator" />
+            <#assign investigatorsText = projectNetwork?then("multi-participant", "multi-investigator") />
         </#if>
 
-        <span id="no_coinvestigations">${i18n().currently_no_grants_for(investigatorsText!)}
-            <a href="${egoVivoProfileURL}" title="${i18n().investigator_name}"><span id="no_coinvestigations_person" class="investigator_name">${i18n().this_investigator}</span></a> ${i18n().in_the_vivo_db}
+        <span id="no_coinvestigations">${copiLabel("currently_no_grants_for")(investigatorsText!)}
+            <a href="${egoVivoProfileURL}" title="${copiLabel("investigator_name")}"><span id="no_coinvestigations_person" class="investigator_name">${copiLabel("this_investigator")}</span></a> ${i18n().in_the_vivo_db}
         </span>
     </#if>
 
 
     <div style="clear:both"></div>
-        <div id="incomplete-data-small">${i18n().incomplete_grant_data_note1}<p></p><p></p>
+        <div id="incomplete-data-small">${copiLabel("incomplete_grant_data_note1")}<p></p><p></p>
         <#if user.loggedIn >
-            ${i18n().incomplete_grant_data_note2}
+            ${copiLabel("incomplete_grant_data_note2")}
         <#else>
-            ${i18n().incomplete_grant_data_note3}
+            ${copiLabel("incomplete_grant_data_note3")}
         </#if>
         </div>
         <p></p>
@@ -324,7 +359,7 @@ $(document).ready(function(){
         <div class="vis_stats_full">
 
         <div class="sub_headings" id="table_heading"><h3>${i18n().tables_capitalized}</h3></div>
-            <p style="float:left;font-size:.9em">${i18n().grant_info_for_all_years}&nbsp;<img class="filterInfoIcon" width="16px" height="16px" id="imageIconThree" src="${urls.images}/iconInfo.png" alt="${i18n().info_icon}" title="${i18n().grant_sparkline_note}" /></p>
+            <p style="float:left;font-size:.9em">${copiLabel("grant_info_for_all_years")}&nbsp;<img class="filterInfoIcon" width="16px" height="16px" id="imageIconThree" src="${urls.images}/iconInfo.png" alt="${i18n().info_icon}" title="${copiLabel("grant_sparkline_note")}" /></p>
 
             <div style="clear:both"></div>
 
@@ -333,8 +368,8 @@ $(document).ready(function(){
                 <p id="grants_table_container" class="datatable">
 
                 <#assign tableID = "grant_data_table" />
-                <#assign tableCaption = "${i18n().grants_per_year}" />
-                <#assign tableActivityColumnName = "${i18n().grants_capitalized}" />
+                <#assign tableCaption = "${copiLabel('grants_per_year')}" />
+                <#assign tableActivityColumnName = "${copiLabel('grants_capitalized')}" />
                 <#assign tableContent = egoGrantSparklineVO.yearToActivityCount />
                 <#assign fileDownloadLink = egoGrantSparklineVO.downloadDataLink />
 
@@ -350,9 +385,9 @@ $(document).ready(function(){
 
                     <p id="coinve_table_container" class="datatable">
                         <#assign tableID = "coinvestigations_table" />
-                        <#assign tableCaption = "${i18n().co_investigator_s_capitalized} " />
-                        <#assign tableCollaboratorColumnName = "${i18n().investigator_capitalized}" />
-                        <#assign tableActivityColumnName = "${i18n().grants_with}" />
+                        <#assign tableCaption = "${copiLabel('co_investigator_s_capitalized')} " />
+                        <#assign tableCollaboratorColumnName = "${copiLabel('investigator_capitalized')}" />
+                        <#assign tableActivityColumnName = "${copiLabel('grants_with')}" />
                         <#assign tableContent = coInvestigatorData />
                         <#assign fileDownloadLink = uniqueCoInvestigatorsSparklineVO.downloadDataLink />
 

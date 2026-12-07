@@ -54,6 +54,9 @@ public class CoPIGrantCountQueryRunner implements QueryRunner<CollaborationData>
 	private RDFService rdfService;
 	private VitroRequest vitroRequest;
 
+	/* PTCRIS: true = co-participant network (project teams) instead of co-investigators on grants */
+	private boolean projects;
+
 	private Log log = LogFactory.getLog(CoPIGrantCountQueryRunner.class.getName());
 
 	private long before, after;
@@ -82,11 +85,21 @@ public class CoPIGrantCountQueryRunner implements QueryRunner<CollaborationData>
 
 
 	public CoPIGrantCountQueryRunner(String egoURI, VitroRequest vreq, Log log) {
+		this(egoURI, vreq, log, false);
+	}
+
+	public CoPIGrantCountQueryRunner(String egoURI, VitroRequest vreq, Log log, boolean projects) {
 
 		this.egoURI = egoURI;
 		this.rdfService = vreq.getRDFService();
 		this.vitroRequest = vreq;
+		this.projects = projects;
 	//	this.log = log;
+	}
+
+	/* grant and project networks of the same person are cached separately */
+	private String cacheKey() {
+		return projects ? "project:" + egoURI : egoURI;
 	}
 
 	private String generateEgoCoPIquery(String queryURI) {
@@ -235,10 +248,42 @@ public class CoPIGrantCountQueryRunner implements QueryRunner<CollaborationData>
 		return sparqlQuery;
 	}
 
+	/*
+	 * PTCRIS: co-participant network - people taking part (any role) in the same project, i.e. the
+	 * project Team. The project is bound to ?Grant so the date blocks and the result handling are
+	 * the same as for grants.
+	 * */
+	private String generateEgoCoParticipantQuery(String queryURI) {
+
+		String sparqlQuery = QueryConstants.getSparqlPrefixQuery()
+			+ "SELECT "
+			+ "		(str(<" + queryURI + ">) as ?" + QueryFieldLabels.PI_URL + ") "
+			+ "		(str(?PILabel) as ?" + QueryFieldLabels.PI_LABEL + ") "
+			+ "		(str(?Grant) as ?"	+ QueryFieldLabels.GRANT_URL + ") "
+			+ " 	(str(?startDateTimeValue) as ?grantStartDateLit) "
+			+ " 	(str(?startDateTimeValueForGrant) as ?grantStartDateForGrantLit) "
+			+ "		(str(?CoPI) as ?" + QueryFieldLabels.CO_PI_URL + ") "
+			+ "		(str(?CoPILabel) as ?" + QueryFieldLabels.CO_PI_LABEL + ") "
+			+ "WHERE "
+			+ "{ "
+			+ 		"<" + queryURI + "> rdfs:label ?PILabel . "
+			+		"<" + queryURI + "> <http://purl.obolibrary.org/obo/RO_0000053> ?Role . "
+			+		"?Role <http://purl.obolibrary.org/obo/BFO_0000054> ?Grant . "
+			+		"?Grant rdf:type core:Project . "
+			+		"?Grant <http://purl.obolibrary.org/obo/BFO_0000055> ?RelatedRole . "
+			+		"?RelatedRole <http://purl.obolibrary.org/obo/RO_0000052> ?CoPI . "
+			+		"?CoPI rdf:type foaf:Person .	"
+			+		"?CoPI rdfs:label ?CoPILabel .	"
+			+ 		SPARQL_QUERY_COMMON_OPTIONAL_BLOCK_FOR_ROLE_DATE_TIME
+			+		SPARQL_QUERY_COMMON_OPTIONAL_BLOCK_FOR_GRANT_DATE_TIME
+			+ "} ";
+		return sparqlQuery;
+	}
+
 	public CoInvestigationData getQueryResult()
 		throws MalformedQueryParametersException {
 
-		CoInvestigationData data = getCachedData(this.egoURI);
+		CoInvestigationData data = getCachedData(cacheKey());
 		if (data != null) {
 			return data;
 		}
@@ -260,7 +305,7 @@ public class CoPIGrantCountQueryRunner implements QueryRunner<CollaborationData>
 	private synchronized CoInvestigationData getQueryResultAndCache()
 			throws MalformedQueryParametersException {
 
-		CoInvestigationData data = getCachedData(this.egoURI);
+		CoInvestigationData data = getCachedData(cacheKey());
 		if (data != null) {
 			return data;
 		}
@@ -285,7 +330,8 @@ public class CoPIGrantCountQueryRunner implements QueryRunner<CollaborationData>
 
 		try {
 			QueryResultConsumer consumer = new QueryResultConsumer();
-			rdfService.sparqlSelectQuery(generateEgoCoPIquery(this.egoURI), consumer);
+			rdfService.sparqlSelectQuery(projects ? generateEgoCoParticipantQuery(this.egoURI)
+											   : generateEgoCoPIquery(this.egoURI), consumer);
 			if (consumer.egoNode == null) {
 				consumer.egoNode = makeEgoNode();
 			}
@@ -300,7 +346,7 @@ public class CoPIGrantCountQueryRunner implements QueryRunner<CollaborationData>
 
 		CollaborationDataCacheEntry newEntry = new CollaborationDataCacheEntry();
 
-		newEntry.uri = this.egoURI;
+		newEntry.uri = cacheKey();
 		newEntry.data = data;
 		newEntry.creationTime = newEntry.accessTime = new Date().getTime();
 
@@ -308,7 +354,7 @@ public class CoPIGrantCountQueryRunner implements QueryRunner<CollaborationData>
 		expireCache();
 
 		// Cache the new entry
-		collaborationDataCache.put(this.egoURI, newEntry);
+		collaborationDataCache.put(cacheKey(), newEntry);
 		return data;
 	}
 

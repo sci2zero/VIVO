@@ -70,6 +70,8 @@ public class VisualizationFrameworkConstants {
 	public static final String SHORT_SPARKLINE_VIS_MODE = "short";
 	public static final String FULL_SPARKLINE_VIS_MODE = "full";
 	public static final String COPI_VIS_MODE = "copi";
+	/* PTCRIS: co-participant network - people in the same project team (CoPI vis on projects) */
+	public static final String COPARTICIPANT_VIS_MODE = "coparticipant";
 	public static final String COAUTHOR_VIS_MODE = "coauthor";
 
 	/*
@@ -87,6 +89,7 @@ public class VisualizationFrameworkConstants {
 	public static final String COPIS_LIST_VIS_MODE = "copis";
 	public static final String COPI_NETWORK_STREAM_VIS_MODE = "copi_network_stream";
 	public static final String COPI_NETWORK_DOWNLOAD_VIS_MODE = "copi_network_download";
+	public static final String ACTIVITIES_COUNT_PER_YEAR_VIS_MODE = "activities_count_per_year";
 
 
 	/*
@@ -124,12 +127,14 @@ public class VisualizationFrameworkConstants {
 	public static final String PERSON_LEVEL_VIS = "person_level";
 	public static final String COAUTHORSHIP_VIS_SHORT_URL = "author-network";
 	public static final String COINVESTIGATOR_VIS_SHORT_URL = "investigator-network";
+	public static final String COPARTICIPANT_VIS_SHORT_URL = "participant-network";
 	public static final String UTILITIES_VIS = "utilities";
 	public static final String ENTITY_COMPARISON_VIS = "entity_comparison";
 	public static final String PUBLICATION_TEMPORAL_VIS_SHORT_URL = "publication-graph";
 	public static final String MAP_OF_SCIENCE_VIS_SHORT_URL = "map-of-science";
 	public static final String GRANT_TEMPORAL_VIS_SHORT_URL = "grant-graph";
 	public static final String CO_PI_VIS = "coprincipalinvestigator";
+	public static final String CO_PARTICIPANT_VIS = "coparticipant";
 
 
 	/*

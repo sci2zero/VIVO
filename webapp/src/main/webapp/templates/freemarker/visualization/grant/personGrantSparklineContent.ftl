@@ -1,4 +1,9 @@
 <#-- $This file is distributed under the terms of the license in LICENSE$ -->
+
+<#-- PTCRIS: grant wording, or project wording for the co-participant network (copiKeys is set by
+     coPIPersonLevelD3.ftl when projectNetwork is true) -->
+<#assign copiKeys = copiKeys!{}>
+<#function copiLabel key><#return i18n()[copiKeys[key]!key]></#function>
 <#assign visContainerID = '${sparklineVO.visContainerDivID}'>
 
 <#if sparklineVO.shortVisMode>
@@ -40,7 +45,7 @@
 
                 var data = new google.visualization.DataTable();
                 data.addColumn('number', '${i18n().year_capitalized}');
-                data.addColumn('number', '${i18n().grants_capitalized}');
+                data.addColumn('number', '${copiLabel("grants_capitalized")}');
                 data.addRows(${sparklineVO.yearToEntityCountDataTable?size});
 
                 var knownYearGrantCounts = 0;
@@ -130,9 +135,9 @@
                     var totalGrants = onlyUnknownYearGrants ? unknownYearGrantCounts : renderedShortSparks;
 
                     if (totalGrants === 1) {
-                        var grantDisplay = "${i18n().grant?js_string}";
+                        var grantDisplay = "${copiLabel("grant")?js_string}";
                     } else {
-                        var grantDisplay = "${i18n().grants?js_string}";
+                        var grantDisplay = "${copiLabel("grants")?js_string}";
                     }
 
                     $('#${sparklineContainerID} td.sparkline_number').text(totalGrants).css("font-weight", "bold").attr("class", "grey").append("<span style='color: #2485AE;'> " + grantDisplay + " <br/></span>");
@@ -159,9 +164,9 @@
                     var totalGrants = onlyUnknownYearGrants ? unknownYearGrantCounts : renderedSparks;
 
                     if (totalGrants === 1) {
-                        var grantDisplay = "${i18n().grant?js_string}";
+                        var grantDisplay = "${copiLabel("grant")?js_string}";
                     } else {
-                        var grantDisplay = "${i18n().grants?js_string}";
+                        var grantDisplay = "${copiLabel("grants")?js_string}";
                     }
 
                     $('#${sparklineContainerID} td.sparkline_number').text(totalGrants).css("font-weight", "bold").attr("class", "grey").append("<span style='color: #2485AE;'> " + grantDisplay + " <br/></span>");
@@ -262,8 +267,8 @@
 
             <p>
                 <#assign tableID = "grant_sparkline_data_table" />
-                <#assign tableCaption = "${i18n().grant_per_year}" />
-                <#assign tableActivityColumnName = "${i18n().grants_capitalized}" />
+                <#assign tableCaption = "${copiLabel('grant_per_year')}" />
+                <#assign tableActivityColumnName = "${copiLabel('grants_capitalized')}" />
                 <#assign tableContent = sparklineVO.yearToActivityCount />
                 <#assign fileDownloadLink = sparklineVO.downloadDataLink />
 

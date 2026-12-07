@@ -1,7 +1,8 @@
 # $This file is distributed under the terms of the license in LICENSE$
 #
-# Data for the PTCRIS profile pages of projects and activities
-# (themes/ptcris/templates/individual--vivo-project.ftl, individual--vivo-presentation.ftl).
+# Data for the PTCRIS profile pages of projects, activities and people
+# (themes/ptcris/templates/individual--vivo-project.ftl, individual--vivo-presentation.ftl,
+# individual--foaf-person.ftl).
 #
 # A data getter attached to a class runs for every individual of that class (or a subclass) and
 # saves its rows in a template variable. "?individualURI" is the URI of the page's individual.
@@ -10,6 +11,8 @@
 #   otherProjects        projects of the people taking part in this project
 #   participantConcepts  research topics / scientific domains of those people
 #                        (for the competency question buttons when the page itself has none)
+#   coInvestigation      a row if the person is an investigator on a grant (co-investigator network link)
+#   coParticipation      a row if the person is in the team of a project (co-participant network link)
 #
 # People take part through a role: <activity> obo:BFO_0000055 <role> . <role> obo:RO_0000052 <person> .
 #
@@ -18,9 +21,11 @@
 @prefix display: <http://vitro.mannlib.cornell.edu/ontologies/display/1.1#> .
 @prefix local:   <http://vitro.mannlib.cornell.edu/ns/vitro/siteConfig/> .
 @prefix vivo:    <http://vivoweb.org/ontology/core#> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
 
 vivo:Presentation  display:hasDataGetter  local:ptcrisOtherActivities , local:ptcrisParticipantConcepts .
 vivo:Project       display:hasDataGetter  local:ptcrisOtherProjects , local:ptcrisParticipantConcepts .
+foaf:Person        display:hasDataGetter  local:ptcrisCoInvestigation , local:ptcrisCoParticipation .
 
 local:ptcrisOtherActivities
     a <java:edu.cornell.mannlib.vitro.webapp.utils.dataGetter.SparqlQueryDataGetter> ;
@@ -93,4 +98,37 @@ local:ptcrisParticipantConcepts
             { ?person vivo:hasResearchArea ?concept . } UNION { ?person vivo:hasSubjectArea ?concept . }
         }
         LIMIT 5
+    """ .
+
+# The same participation the networks are built from (CoPIGrantCountQueryRunner): grants for the
+# co-investigator network, project teams for the co-participant network.
+local:ptcrisCoInvestigation
+    a <java:edu.cornell.mannlib.vitro.webapp.utils.dataGetter.SparqlQueryDataGetter> ;
+    display:saveToVar "coInvestigation" ;
+    display:query """
+        PREFIX obo:   <http://purl.obolibrary.org/obo/>
+        PREFIX vivo:  <http://vivoweb.org/ontology/core#>
+        SELECT ?grant
+        WHERE {
+            ?individualURI obo:RO_0000053 ?role .
+            ?role a vivo:InvestigatorRole .
+            ?role vivo:relatedBy ?grant .
+            ?grant a vivo:Grant .
+        }
+        LIMIT 1
+    """ .
+
+local:ptcrisCoParticipation
+    a <java:edu.cornell.mannlib.vitro.webapp.utils.dataGetter.SparqlQueryDataGetter> ;
+    display:saveToVar "coParticipation" ;
+    display:query """
+        PREFIX obo:   <http://purl.obolibrary.org/obo/>
+        PREFIX vivo:  <http://vivoweb.org/ontology/core#>
+        SELECT ?project
+        WHERE {
+            ?individualURI obo:RO_0000053 ?role .
+            ?role obo:BFO_0000054 ?project .
+            ?project a vivo:Project .
+        }
+        LIMIT 1
     """ .
