@@ -55,7 +55,7 @@
     "buttons": [
       { "label": "Obtain a list of projects grouped by the Portuguese Scientific Domain.", "url": searchBase + fProjects + byDomain },
       { "label": "Obtain list of projects based on a research topic.", "panel": "concept", "category": catProjects, "typeFilter": typeProject },
-      { "label": "Obtain a list of projects that received funding by researcher or PI.", "labelv2": "Obtain a list of projects grouped by Organizations that received funding.", "url": searchBase + fProjects + fFunded + byFundedOrg },
+      { "label": "Obtain a list of projects grouped by Funded institution.", "labelv2": "Obtain a list of projects grouped by Organizations that received funding.", "url": searchBase + fProjects + fFunded + byFundedOrg },
       { "label": "Obtain a list of projects that received funding based on UN SDGs classification", "disabled": true }
     ],
     "infoTodo": "TODO: Projects info (iframe).",
@@ -85,7 +85,7 @@
     "optionsTitle": "Some options for searching Research Outputs",
     "buttons": [
       { "label": "Obtain a list of publications from scholars grouped by their institution.", "url": searchBase + fPubs + byOrg },
-      { "label": "Obtain a list of the Portuguese scientific publications", "url": searchBase + fPubs + byDomain },
+      { "label": "Obtain a list of publications grouped by the Portuguese Scientific Domain", "url": searchBase + fPubs + byDomain },
       { "label": "Obtain a list of scientific publication in a range of time.", "panel": "yearRange", "category": catPubs, "typeFilter": "" },
       { "label": "Obtain a list of research outputs based on SDGs topics.", "disabled": true }
     ],
